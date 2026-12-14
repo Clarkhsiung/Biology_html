@@ -40,45 +40,112 @@
     }
 
     html, body {
-      min-height: 100dvh;
+      margin: 0;
+      padding: 0;
       width: 100%;
-      overflow-x: hidden;
-      overflow-y: auto;
+      height: 100dvh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
       font-family: "Inter", "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
+      background: #0f151c;
       color: var(--ink);
       -webkit-font-smoothing: antialiased;
       user-select: none;
     }
 
+    .deck-stage {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
     .app {
       display: grid;
       grid-template-rows: auto 1fr;
-      min-height: 100dvh;
-      height: 100dvh;
-      width: 100%;
-      padding: clamp(12px, 1.8dvh, 24px) clamp(14px, 2.2vw, 34px);
-      gap: clamp(12px, 1.8dvh, 22px);
+      width: 1600px;
+      height: 900px;
+      flex: none;
+      background: var(--bg);
+      padding: 24px 36px 28px;
+      gap: 20px;
+      transform: scale(var(--deck-scale, 1));
+      transform-origin: center center;
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
     }
 
-    .hub-btn {
-      display: inline-flex;
+    /* Dedicated non-overlapping bottom dock */
+    .nav-dock {
+      flex: none;
+      width: 100%;
+      z-index: 70;
+      background: rgba(15, 21, 28, 0.96);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 8px 14px max(10px, env(safe-area-inset-bottom));
+      display: flex;
+      justify-content: center;
       align-items: center;
-      gap: 6px;
-      padding: 8px 16px;
-      border-radius: var(--radius-pill);
-      background: var(--surface);
-      border: 2px solid var(--border-strong);
-      color: var(--ink);
-      text-decoration: none;
-      font-size: 0.95rem;
-      font-weight: 800;
-      flex-shrink: 0;
-      transition: border-color 0.18s ease, background-color 0.18s ease;
+      position: relative;
     }
-    .hub-btn:hover {
-      border-color: var(--accent);
-      background: var(--accent-soft);
+    .progress {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.10);
+    }
+    .progress > span {
+      display: block;
+      height: 100%;
+      width: 25%;
+      background: #14b8a6;
+      transition: width 0.25s ease;
+    }
+    .nav-pill {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      background: rgba(30, 41, 59, 0.86);
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f8fafc;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    .nav-pill::-webkit-scrollbar { display: none; }
+    .nav-pill button,
+    .nav-pill a {
+      flex: none;
+      background: transparent;
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      font-family: inherit;
+    }
+    .nav-pill button:hover,
+    .nav-pill a:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+    .nav-pill button:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
     }
 
     /* Header */
@@ -684,70 +751,7 @@
       100% { transform: translateY(-28px); opacity: 0; }
     }
 
-    /* Responsive fallback for narrower screens / short viewports / browser zoom */
-    @media (max-width: 960px), (max-height: 700px) {
-      .app {
-        height: auto;
-        min-height: 100dvh;
-      }
-      .stage {
-        overflow: visible;
-      }
-      .workspace {
-        grid-template-columns: 1fr;
-        grid-template-rows: auto 1fr;
-      }
-      .sidebar {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 10px;
-      }
-      .step-btn {
-        padding: 10px 12px;
-        gap: 8px;
-        justify-content: center;
-      }
-      .step-btn:hover,
-      .step-btn[aria-selected="true"] {
-        transform: translateY(-2px);
-      }
-      .step-label {
-        font-size: 0.98rem;
-      }
-      .step-num {
-        width: 30px;
-        height: 30px;
-        font-size: 0.95rem;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .workspace, .sidebar, .stage {
-        min-width: 0;
-        max-width: 100%;
-      }
-      .sidebar {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .step-btn {
-        min-width: 0;
-        padding: 10px 8px;
-        justify-content: flex-start;
-      }
-      .step-label {
-        font-size: 0.9rem;
-        min-width: 0;
-        overflow-wrap: anywhere;
-      }
-      .flow-two, .flow-three {
-        grid-template-columns: 1fr !important;
-        max-height: none !important;
-      }
-      .flow-arrow {
-        transform: rotate(90deg);
-        justify-self: center;
-      }
-    }
+    /* Fixed 1600x900 canvas scales proportionally via --deck-scale across all viewports */
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -759,7 +763,8 @@
   </style>
 </head>
 <body>
-  <div class="app">
+  <div class="deck-stage" id="deck-stage">
+  <div class="app" id="app-canvas">
     <!-- Top Main Title -->
     <header class="header">
       <div class="brand">
@@ -773,7 +778,6 @@
         </div>
         <h1 class="main-title">DNA Extraction <span class="zh-title">DNA 粗萃取</span></h1>
       </div>
-      <a class="hub-btn" href="index.html">🏠 Hub</a>
     </header>
 
     <!-- Main 2-Column Workspace -->
@@ -1305,14 +1309,49 @@
       </section>
     </main>
   </div>
+  </div>
+
+  <div class="nav-dock" role="navigation" aria-label="簡報操作列">
+    <div class="progress"><span id="prog"></span></div>
+    <div class="nav-pill">
+      <a href="index.html">🏠 Hub</a>
+      <button type="button" id="btn-prev">← Prev</button>
+      <span id="nav-idx" style="font-family:monospace;padding:0 6px;">1 / 4</span>
+      <button type="button" id="btn-next">Next →</button>
+      <button type="button" id="btn-fs">Full (F)</button>
+    </div>
+  </div>
 
   <script>
     (() => {
+      const stage = document.getElementById('deck-stage');
+      const appCanvas = document.getElementById('app-canvas');
       const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
       const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+      const btnPrev = document.getElementById('btn-prev');
+      const btnNext = document.getElementById('btn-next');
+      const btnFs = document.getElementById('btn-fs');
+      const navIdx = document.getElementById('nav-idx');
+      const prog = document.getElementById('prog');
+      let currentIndex = 0;
+
+      function fitCanvas() {
+        if (!stage || !appCanvas) return;
+        const w = stage.clientWidth || document.documentElement.clientWidth;
+        const h = stage.clientHeight || document.documentElement.clientHeight;
+        const s = Math.max(0.1, Math.min(w / 1600, h / 900));
+        appCanvas.style.setProperty('--deck-scale', String(s));
+      }
+      fitCanvas();
+      window.addEventListener('resize', fitCanvas);
+      if (window.visualViewport) window.visualViewport.addEventListener('resize', fitCanvas);
+      if (typeof ResizeObserver !== 'undefined' && stage) {
+        new ResizeObserver(fitCanvas).observe(stage);
+      }
 
       function activateStep(index) {
-        const safeIndex = (index + tabs.length) % tabs.length;
+        const safeIndex = Math.max(0, Math.min(tabs.length - 1, index));
+        currentIndex = safeIndex;
         tabs.forEach((tab, i) => {
           const isSelected = i === safeIndex;
           tab.setAttribute('aria-selected', String(isSelected));
@@ -1321,7 +1360,18 @@
         panels.forEach((panel, i) => {
           panel.classList.toggle('active', i === safeIndex);
         });
+        if (navIdx) navIdx.textContent = `${safeIndex + 1} / ${tabs.length}`;
+        if (prog) prog.style.width = `${((safeIndex + 1) / tabs.length) * 100}%`;
+        if (btnPrev) btnPrev.disabled = safeIndex === 0;
+        if (btnNext) btnNext.disabled = safeIndex === tabs.length - 1;
       }
+
+      btnPrev.addEventListener('click', () => activateStep(currentIndex - 1));
+      btnNext.addEventListener('click', () => activateStep(currentIndex + 1));
+      btnFs.addEventListener('click', () => {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+        else document.exitFullscreen().catch(() => {});
+      });
 
       tabs.forEach((tab, index) => {
         tab.addEventListener('click', () => activateStep(index));
@@ -1329,21 +1379,34 @@
           if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
             e.preventDefault();
             activateStep(index + 1);
-            tabs[(index + 1) % tabs.length].focus();
+            tabs[currentIndex].focus();
           } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
             e.preventDefault();
             activateStep(index - 1);
-            tabs[(index - 1 + tabs.length) % tabs.length].focus();
+            tabs[currentIndex].focus();
           }
         });
       });
 
-      // Number keys 1-4 quick switch
+      // Global keyboard navigation: Left/Right/PgUp/PgDn/Space/1-4/F
       document.addEventListener('keydown', (e) => {
-        if (e.key >= '1' && e.key <= '4' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        if (e.key >= '1' && e.key <= '4') {
           activateStep(Number(e.key) - 1);
+        } else if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+          if (document.activeElement && document.activeElement.tagName === 'BUTTON' && e.key === ' ') return;
+          e.preventDefault();
+          activateStep(currentIndex + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          activateStep(currentIndex - 1);
+        } else if (e.key === 'f' || e.key === 'F') {
+          if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+          else document.exitFullscreen().catch(() => {});
         }
       });
+
+      activateStep(0);
 
       // Replay SVG animations cleanly on click
       document.querySelectorAll('[data-replay]').forEach((btn) => {
