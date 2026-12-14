@@ -25,10 +25,16 @@
 
   * { box-sizing: border-box; }
   html, body {
-    margin: 0; padding: 0; width: 100vw; height: 100vh; overflow: hidden;
-    background: #0F151C; display: flex; align-items: center; justify-content: center;
+    margin: 0; padding: 0; width: 100%; height: 100dvh; overflow: hidden;
+    background: #0F151C; display: flex; flex-direction: column;
     font-family: var(--font-sans); color: var(--ink);
     -webkit-font-smoothing: antialiased;
+  }
+
+  .deck-stage {
+    flex: 1; min-height: 0; width: 100%;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; position: relative;
   }
 
   .deck {
@@ -201,17 +207,27 @@
     display: flex; align-items: center; justify-content: space-between; gap: 24px;
   }
 
-  /* Progress & Nav */
-  .progress { position: fixed; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(255,255,255,.12); z-index: 80; }
+  /* Progress & Nav Dock (Dedicated non-overlapping bottom row) */
+  .nav-dock {
+    flex: none; width: 100%; z-index: 70;
+    background: rgba(15, 21, 28, .96);
+    border-top: 1px solid rgba(255,255,255,.12);
+    padding: 8px 14px max(10px, env(safe-area-inset-bottom));
+    display: flex; justify-content: center; align-items: center;
+    position: relative;
+  }
+  .progress { position: absolute; left: 0; right: 0; top: 0; height: 3px; background: rgba(255,255,255,.10); z-index: 80; }
   .progress > span { display: block; height: 100%; width: 0; background: var(--teal); transition: width .25s ease; }
   .nav-pill {
-    position: fixed; right: 20px; bottom: 14px; z-index: 70;
-    display: flex; gap: 6px; align-items: center;
-    background: rgba(20, 30, 40, .86); backdrop-filter: blur(8px);
-    padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.14);
-    color: #f8fafc; font-size: 13px;
+    display: flex; gap: 6px; align-items: center; max-width: 100%;
+    overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    background: rgba(30, 41, 59, .86);
+    padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,.16);
+    color: #f8fafc; font-size: 13px; white-space: nowrap;
   }
+  .nav-pill::-webkit-scrollbar { display: none; }
   .nav-pill button, .nav-pill a {
+    flex: none;
     background: transparent; color: #f8fafc; border: 1px solid rgba(255,255,255,.22);
     border-radius: 999px; padding: 5px 11px; font-size: 13px; font-weight: 600;
     cursor: pointer; text-decoration: none; font-family: inherit;
@@ -256,6 +272,7 @@
 </head>
 <body>
 
+<div class="deck-stage" id="deck-stage">
 <div class="deck" id="deck">
 
   <!-- ==================== 01. COVER ==================== -->
@@ -972,18 +989,20 @@
   </section>
 
 </div>
+</div>
 
-<div class="progress"><span id="prog"></span></div>
-
-<div class="nav-pill">
-  <a href="../index.html">🏠 Hub</a>
-  <button onclick="go(cur - 1)">← Prev</button>
-  <span id="nav-idx" style="font-family:monospace;padding:0 6px;">1 / 13</span>
-  <button onclick="go(cur + 1)">Next →</button>
-  <button onclick="go(5)" style="border-color:#c084fc;color:#e9d5ff;">🔬 Counter</button>
-  <button onclick="go(9)" style="border-color:#38bdf8;color:#7dd3fc;">📐 Van 't Hoff</button>
-  <button onclick="toggleOverview()">Grid (O)</button>
-  <button onclick="toggleFS()">Full (F)</button>
+<div class="nav-dock">
+  <div class="progress"><span id="prog"></span></div>
+  <div class="nav-pill">
+    <a href="../index.html">🏠 Hub</a>
+    <button onclick="go(cur - 1)">← Prev</button>
+    <span id="nav-idx" style="font-family:monospace;padding:0 6px;">1 / 13</span>
+    <button onclick="go(cur + 1)">Next →</button>
+    <button onclick="go(5)" style="border-color:#c084fc;color:#e9d5ff;">🔬 Counter</button>
+    <button onclick="go(9)" style="border-color:#38bdf8;color:#7dd3fc;">📐 Van 't Hoff</button>
+    <button onclick="toggleOverview()">Grid (O)</button>
+    <button onclick="toggleFS()">Full (F)</button>
+  </div>
 </div>
 
 <div class="overview" id="overview"></div>
@@ -1002,12 +1021,19 @@ const navIdx = document.getElementById('nav-idx');
 const ov = document.getElementById('overview');
 let cur = 0;
 
+const deckStage = document.getElementById('deck-stage');
 function fitCanvas() {
-  const s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+  const w = deckStage ? deckStage.clientWidth : document.documentElement.clientWidth;
+  const h = deckStage ? deckStage.clientHeight : document.documentElement.clientHeight;
+  const s = Math.max(0.1, Math.min(w / 1920, h / 1080));
   deck.style.setProperty('--deck-scale', String(s));
 }
 fitCanvas();
 window.addEventListener('resize', fitCanvas);
+if (window.visualViewport) window.visualViewport.addEventListener('resize', fitCanvas);
+if (typeof ResizeObserver !== 'undefined' && deckStage) {
+  new ResizeObserver(fitCanvas).observe(deckStage);
+}
 
 slides.forEach((s, i) => {
   const c = document.createElement('div');
@@ -1405,10 +1431,12 @@ go(hm ? parseInt(hm[1], 10) - 1 : 0);
       const needed = body.scrollHeight;
       if (avail > 100 && needed > avail + 6) {
         const sc = Math.max(0.62, (avail - 4) / needed);
+        body.style.justifyContent = 'flex-start';
         body.style.transform = 'scale(' + sc.toFixed(3) + ')';
         body.style.width = (100 / sc).toFixed(2) + '%';
         body.style.marginLeft = ((100 - 100 / sc) / 2).toFixed(2) + '%';
       } else {
+        body.style.justifyContent = '';
         body.style.marginLeft = '';
       }
     }

@@ -247,9 +247,82 @@
   font-weight: 700;
   color: var(--text-3);
 }
+
+/* Dedicated non-overlapping bottom dock & 100dvh stage */
+html, body {
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+}
+.deck-stage {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+.lab-dock {
+  flex: none;
+  width: 100%;
+  z-index: 30;
+  background: rgba(24, 24, 34, 0.92);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 7px 14px max(9px, env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.lab-pill {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f8fafc;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.lab-pill::-webkit-scrollbar { display: none; }
+.lab-pill a,
+.lab-pill button {
+  flex: none;
+  background: transparent;
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  font-family: inherit;
+}
+.lab-pill a:hover,
+.lab-pill button:hover {
+  background: rgba(255, 255, 255, 0.18);
+  text-decoration: none;
+}
+@media print {
+  .lab-dock { display: none !important; }
+  .deck-stage { display: block !important; overflow: visible !important; }
+}
 </style>
 </head>
 <body data-themes="soft-pastel,sunset-warm,japanese-minimal,minimal-white,catppuccin-mocha,arctic-cool" data-theme-base="../assets/themes/">
+<div class="deck-stage" id="deck-stage">
 <div class="deck">
 
   <!-- 1. Cover -->
@@ -623,6 +696,63 @@
   </section>
 
 </div>
+</div>
+<div class="lab-dock" role="navigation" aria-label="簡報操作列">
+  <div class="lab-pill">
+    <a href="../index.html">🏠 Hub</a>
+    <button type="button" id="lab-prev">← Prev</button>
+    <span id="lab-idx" style="font-family:monospace;padding:0 6px;">1 / 10</span>
+    <button type="button" id="lab-next">Next →</button>
+    <button type="button" id="lab-ov">Grid (O)</button>
+    <button type="button" id="lab-fs">Full (F)</button>
+  </div>
+</div>
 <script src="../assets/runtime.js"></script>
+<script>
+(function () {
+  const stage = document.getElementById('deck-stage');
+  const deck = document.querySelector('.deck');
+  const slides = Array.from(document.querySelectorAll('.deck > .slide'));
+  const idxEl = document.getElementById('lab-idx');
+
+  function fitLabDeck() {
+    if (!stage || !deck) return;
+    const w = stage.clientWidth || document.documentElement.clientWidth;
+    const h = stage.clientHeight || document.documentElement.clientHeight;
+    const s = Math.max(0.1, Math.min(w / 1920, h / 1080));
+    deck.style.setProperty('--deck-scale', String(s));
+  }
+
+  function syncIdx() {
+    const i = Math.max(0, slides.findIndex(s => s.classList.contains('is-active')));
+    if (idxEl) idxEl.textContent = (i + 1) + ' / ' + slides.length;
+  }
+
+  function fireKey(key) {
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: key, bubbles: true }));
+    setTimeout(syncIdx, 20);
+  }
+
+  document.getElementById('lab-prev').addEventListener('click', () => fireKey('ArrowLeft'));
+  document.getElementById('lab-next').addEventListener('click', () => fireKey('ArrowRight'));
+  document.getElementById('lab-ov').addEventListener('click', () => fireKey('o'));
+  document.getElementById('lab-fs').addEventListener('click', () => {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+    else document.exitFullscreen().catch(() => {});
+  });
+
+  if (deck && typeof MutationObserver !== 'undefined') {
+    new MutationObserver(syncIdx).observe(deck, { subtree: true, attributes: true, attributeFilter: ['class'] });
+  }
+  window.addEventListener('resize', () => requestAnimationFrame(fitLabDeck));
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', () => requestAnimationFrame(fitLabDeck));
+  if (typeof ResizeObserver !== 'undefined' && stage) {
+    new ResizeObserver(() => requestAnimationFrame(fitLabDeck)).observe(stage);
+  }
+  requestAnimationFrame(fitLabDeck);
+  setTimeout(fitLabDeck, 120);
+  syncIdx();
+})();
+</script>
 </body>
 </html>

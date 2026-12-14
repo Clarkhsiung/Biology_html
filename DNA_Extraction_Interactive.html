@@ -40,9 +40,10 @@
     }
 
     html, body {
-      height: 100%;
+      min-height: 100dvh;
       width: 100%;
-      overflow: hidden;
+      overflow-x: hidden;
+      overflow-y: auto;
       font-family: "Inter", "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--ink);
@@ -53,10 +54,31 @@
     .app {
       display: grid;
       grid-template-rows: auto 1fr;
-      height: 100vh;
-      width: 100vw;
-      padding: clamp(14px, 2vh, 26px) clamp(18px, 2.5vw, 36px);
-      gap: clamp(14px, 2vh, 24px);
+      min-height: 100dvh;
+      height: 100dvh;
+      width: 100%;
+      padding: clamp(12px, 1.8dvh, 24px) clamp(14px, 2.2vw, 34px);
+      gap: clamp(12px, 1.8dvh, 22px);
+    }
+
+    .hub-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 2px solid var(--border-strong);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+    .hub-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
     }
 
     /* Header */
@@ -64,6 +86,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
       padding: 0 6px;
     }
 
@@ -660,19 +684,27 @@
       100% { transform: translateY(-28px); opacity: 0; }
     }
 
-    /* Responsive fallback for narrower screens / portrait tablets */
-    @media (max-width: 960px) {
+    /* Responsive fallback for narrower screens / short viewports / browser zoom */
+    @media (max-width: 960px), (max-height: 700px) {
+      .app {
+        height: auto;
+        min-height: 100dvh;
+      }
+      .stage {
+        overflow: visible;
+      }
       .workspace {
         grid-template-columns: 1fr;
         grid-template-rows: auto 1fr;
       }
       .sidebar {
-        flex-direction: row;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 10px;
       }
       .step-btn {
         padding: 10px 12px;
-        gap: 10px;
+        gap: 8px;
         justify-content: center;
       }
       .step-btn:hover,
@@ -680,12 +712,40 @@
         transform: translateY(-2px);
       }
       .step-label {
-        font-size: 1rem;
+        font-size: 0.98rem;
       }
       .step-num {
-        width: 32px;
-        height: 32px;
-        font-size: 1rem;
+        width: 30px;
+        height: 30px;
+        font-size: 0.95rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .workspace, .sidebar, .stage {
+        min-width: 0;
+        max-width: 100%;
+      }
+      .sidebar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .step-btn {
+        min-width: 0;
+        padding: 10px 8px;
+        justify-content: flex-start;
+      }
+      .step-label {
+        font-size: 0.9rem;
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      .flow-two, .flow-three {
+        grid-template-columns: 1fr !important;
+        max-height: none !important;
+      }
+      .flow-arrow {
+        transform: rotate(90deg);
+        justify-self: center;
       }
     }
 
@@ -713,6 +773,7 @@
         </div>
         <h1 class="main-title">DNA Extraction <span class="zh-title">DNA 粗萃取</span></h1>
       </div>
+      <a class="hub-btn" href="index.html">🏠 Hub</a>
     </header>
 
     <!-- Main 2-Column Workspace -->
