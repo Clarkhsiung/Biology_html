@@ -1248,6 +1248,246 @@
     border-radius: 14px; padding: 14px 10px;
   }
 
+
+  /* === Slide 14: Modern Theory of Evolution — Dual-Track Synchronized Timeline === */
+  .mte-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 18px;
+    flex: none;
+  }
+  .mte-legends {
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .mte-leg-pill {
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: 9px 22px; border-radius: 999px;
+    background: rgba(255,255,255,.94); border: 3px solid var(--leg-c);
+    font-size: 25px; font-weight: 900; color: var(--leg-c);
+    box-shadow: 0 6px 16px rgba(34,23,32,.07);
+  }
+  .mte-leg-dot {
+    width: 18px; height: 18px; border-radius: 50%; background: var(--leg-c); flex: none;
+  }
+  .mte-actions {
+    display: flex; align-items: center; gap: 12px;
+  }
+
+  .mte-stage {
+    position: relative; flex: 1; min-height: 0;
+    background: rgba(255,255,255,.78); border: 3px solid var(--line-strong);
+    border-radius: 26px; overflow: hidden;
+    box-shadow: 0 14px 36px rgba(34,23,32,.09);
+    display: flex; flex-direction: column;
+  }
+  .mte-track {
+    flex: 1; min-height: 0; overflow-x: auto; overflow-y: hidden;
+    cursor: grab; user-select: none;
+    scrollbar-width: none;
+    padding: 0;
+  }
+  .mte-track::-webkit-scrollbar { display: none; }
+  .mte-track.is-dragging { cursor: grabbing; }
+
+  .mte-canvas {
+    position: relative; width: 4540px; height: 100%;
+    padding: 18px 80px 18px 70px;
+  }
+
+  /* Two parallel colored arrow shafts that converge at the end */
+  .mte-arrow-bar {
+    position: absolute; left: 56px; height: 14px; border-radius: 999px 0 0 999px;
+    z-index: 1;
+  }
+  .mte-arrow-bar.evo {
+    top: 294px; width: 3724px;
+    background: linear-gradient(90deg, #F59E0B 0%, #D48A00 45%, #E02448 100%);
+    box-shadow: 0 4px 14px rgba(212,138,0,.30);
+  }
+  .mte-arrow-bar.gen {
+    top: 374px; width: 3724px;
+    background: linear-gradient(90deg, #307351 0%, #0D9488 50%, #3259A8 100%);
+    box-shadow: 0 4px 14px rgba(48,115,81,.30);
+  }
+  .mte-merge-svg {
+    position: absolute; left: 3774px; top: 260px; width: 290px; height: 162px;
+    z-index: 2; pointer-events: none; overflow: visible;
+  }
+  .mte-final-card {
+    position: absolute; left: 4072px; top: 184px; width: 410px; height: 314px;
+    z-index: 4;
+    background: linear-gradient(145deg, #FFFFFF 0%, #F5F3FF 52%, #FFFBEB 100%);
+    border: 5px solid #7C3AED;
+    border-top: 12px solid #7C3AED;
+    border-radius: 28px;
+    padding: 24px 28px;
+    box-shadow: 0 20px 48px rgba(124, 58, 237, .24), 0 0 0 8px rgba(124, 58, 237, .09);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; gap: 10px;
+    pointer-events: auto;
+  }
+  .mte-final-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 5px 18px; border-radius: 999px;
+    background: linear-gradient(90deg, #E02448, #7C3AED, #3259A8);
+    color: #fff; font-size: 21px; font-weight: 900; letter-spacing: .03em;
+  }
+  .mte-final-en {
+    font-size: 38px; font-weight: 900; line-height: 1.12;
+    color: #1E1B4B; letter-spacing: -.01em; margin-top: 4px;
+  }
+  .mte-final-zh {
+    font-size: 36px; font-weight: 900; line-height: 1.18;
+    color: #7C3AED;
+  }
+  .mte-final-sub {
+    margin-top: 4px; padding-top: 10px; width: 100%;
+    border-top: 2.5px dashed rgba(124, 58, 237, .28);
+    font-size: 21px; font-weight: 800; color: var(--ink-2);
+  }
+
+  /* Central shared time-order guide line */
+  .mte-col {
+    position: absolute; top: 14px; bottom: 14px; width: 336px;
+    transform: translateX(-50%);
+    z-index: 2; pointer-events: none;
+  }
+  .mte-col-guide {
+    position: absolute; left: 50%; top: 10px; bottom: 10px; width: 2px;
+    border-left: 2px dashed rgba(34,23,32,.14); transform: translateX(-50%);
+  }
+
+  /* Node dot on the arrow */
+  .mte-dot {
+    position: absolute; left: 50%; transform: translate(-50%, -50%);
+    width: 30px; height: 30px; border-radius: 50%;
+    background: #fff; border: 7px solid var(--mc);
+    box-shadow: 0 4px 12px rgba(34,23,32,.18);
+    z-index: 4;
+  }
+  .mte-dot.top-dot { top: 287px; }
+  .mte-dot.bot-dot { top: 367px; }
+
+  /* Vertical stem from dot to card */
+  .mte-stem {
+    position: absolute; left: 50%; width: 4px; background: var(--mc);
+    transform: translateX(-50%); z-index: 3; border-radius: 2px;
+  }
+  .mte-stem.up   { top: 236px; height: 42px; }
+  .mte-stem.down { top: 380px; height: 42px; }
+
+  /* Event Card */
+  .mte-card {
+    position: absolute; left: 0; right: 0;
+    background: rgba(255,255,255,.97);
+    border: 3px solid var(--mc);
+    border-top: 9px solid var(--mc);
+    border-radius: 20px; padding: 14px 18px 16px;
+    box-shadow: 0 12px 28px rgba(34,23,32,.11);
+    pointer-events: auto;
+    display: flex; flex-direction: column; gap: 6px;
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .mte-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 36px rgba(34,23,32,.16);
+  }
+  .mte-card.top-card { top: 18px; height: 222px; justify-content: center; }
+  .mte-card.bot-card { top: 418px; height: 222px; justify-content: center; }
+
+  .mte-card.is-question {
+    background: linear-gradient(135deg, #FFF1F2 0%, #FFFBEB 100%);
+    border-color: var(--coral); border-top-color: var(--coral);
+    box-shadow: 0 14px 34px rgba(224,36,72,.22);
+  }
+  .mte-q-bridge {
+    position: absolute; left: 50%; top: 294px; height: 74px; width: 4px;
+    border-left: 4px dashed var(--coral); transform: translateX(-50%); z-index: 3;
+  }
+
+  .mte-card-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .mte-year {
+    display: inline-block; padding: 3px 14px; border-radius: 999px;
+    background: var(--mc); color: #fff;
+    font-family: var(--font-mono); font-size: 24px; font-weight: 900;
+    letter-spacing: .02em;
+  }
+  .mte-icon { font-size: 32px; line-height: 1; }
+  .mte-zh {
+    font-size: 30px; font-weight: 900; color: var(--ink); line-height: 1.22;
+    margin-top: 2px;
+  }
+  .mte-en {
+    font-size: 21px; font-weight: 800; color: var(--mc); line-height: 1.24;
+  }
+  .mte-card.is-question .mte-zh { font-size: 32px; color: var(--coral); }
+  .mte-card.is-question .mte-en { font-size: 26px; color: var(--ink); font-weight: 900; }
+
+  /* Bottom scrubber bar for Slide 14 */
+  .mte-scrubber {
+    flex: none; display: flex; align-items: center; gap: 18px;
+    padding: 12px 24px;
+    background: rgba(255,255,255,.94); border: 2.5px solid var(--line-strong);
+    border-radius: 18px;
+  }
+  .mte-scrub-badge {
+    font-family: var(--font-mono); font-size: 22px; font-weight: 900;
+    color: var(--royal); white-space: nowrap; min-width: 190px;
+  }
+  .mte-range {
+    flex: 1; -webkit-appearance: none; appearance: none; height: 12px; border-radius: 999px;
+    background: linear-gradient(90deg, var(--amber) 0%, var(--forest) 55%, var(--royal) 100%);
+    outline: none; cursor: pointer;
+  }
+  .mte-range::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 30px; height: 30px; border-radius: 50%;
+    background: #fff; border: 5px solid var(--ink);
+    box-shadow: 0 4px 12px rgba(20,15,45,.28); cursor: grab;
+  }
+  .mte-scrub-pct {
+    font-family: var(--font-mono); font-size: 22px; font-weight: 900;
+    color: var(--ink-2); min-width: 62px; text-align: right;
+  }
+
+  /* === Slide 15: Modern Theory of Evolution — Pure Visual 3-Step Flow === */
+  .mte-flow-grid {
+    display: grid; grid-template-columns: 1fr 84px 1fr 84px 1fr;
+    align-items: stretch; gap: 0;
+    flex: 1; min-height: 0; padding: 10px 0 6px;
+  }
+  .mte-flow-card {
+    background: rgba(255,255,255,.96);
+    border: 4px solid var(--fc);
+    border-top: 12px solid var(--fc);
+    border-radius: 28px;
+    padding: 20px 22px 22px;
+    box-shadow: 0 18px 44px rgba(34,23,32,.11);
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+    gap: 14px; overflow: hidden;
+  }
+  .mte-flow-svg-wrap {
+    flex: 1; min-height: 0; width: 100%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .mte-flow-svg {
+    width: 100%; height: 100%; max-height: 580px; display: block;
+  }
+  .mte-flow-label {
+    text-align: center; flex: none;
+    padding-top: 12px; width: 100%;
+    border-top: 3px solid var(--line);
+  }
+  .mte-flow-zh {
+    font-size: 46px; font-weight: 900; color: var(--fc); line-height: 1.12;
+  }
+  .mte-flow-en {
+    font-size: 26px; font-weight: 800; color: var(--ink-2); margin-top: 4px;
+  }
+  .mte-flow-arrow {
+    display: flex; align-items: center; justify-content: center;
+  }
+
 </style>
 </head>
 <body>
@@ -1285,7 +1525,7 @@
   <section class="slide" data-title="02｜Part 1: Pokémon Evolution vs. Biological Evolution">
     <div class="s-head">
       <h2 class="s-title">Is Pokémon "Evolution" True Evolution? <span class="s-title-zh">(演化)</span></h2>
-      <div class="s-num">02 / 19</div>
+      <div class="s-num">02 / 22</div>
     </div>
     <div class="s-body" style="justify-content:space-between;gap:24px;">
       <!-- Big Caterpie -> Rayquaza Visual -->
@@ -1328,7 +1568,7 @@
   <section class="slide" data-title="03｜🎬 Part 2: Lamarck's Use and Disuse Animation">
     <div class="s-head">
       <h2 class="s-title">Lamarck's Theory: Use and Disuse <span class="s-title-zh">(用進廢退說)</span></h2>
-      <div class="s-num">03 / 19</div>
+      <div class="s-num">03 / 22</div>
     </div>
     <div class="s-body">
       <div class="anim-stage">
@@ -1399,7 +1639,7 @@
     <div class="s-head has-finding">
       <div class="s-finding-row">
         <div class="s-finding-title"><span class="s-finding-pill" style="background:var(--coral);box-shadow:0 6px 16px rgba(224,36,72,.26);">Counterevidence</span></div>
-        <div class="s-num">04 / 19</div>
+        <div class="s-num">04 / 22</div>
       </div>
       <h2 class="s-title">Weismann's Mouse Tail Experiment <span class="s-title-zh">(魏斯曼斷尾實驗)</span></h2>
     </div>
@@ -1454,7 +1694,7 @@
   <section class="slide" data-title="05｜Part 4a: Darwin & HMS Beagle Route (1831–1836)">
     <div class="s-head">
       <h2 class="s-title">Darwin's Voyage: HMS Beagle (1831–1836) <span class="s-title-zh">(達爾文航線)</span></h2>
-      <div class="s-num">05 / 19</div>
+      <div class="s-num">05 / 22</div>
     </div>
     <div class="s-body" style="justify-content:space-between;gap:20px;">
       <div style="display:grid;grid-template-columns:0.32fr 0.68fr;gap:36px;align-items:center;">
@@ -1483,7 +1723,7 @@
     <div class="s-head has-finding">
       <div class="s-finding-row">
         <div class="s-finding-title"><span class="s-finding-pill">Finding</span></div>
-        <div class="s-num">06 / 19</div>
+        <div class="s-num">06 / 22</div>
       </div>
       <h2 class="s-title">Galapagos Finches <span class="s-title-zh">(達爾文雀／鷽鳥輻射演化)</span></h2>
     </div>
@@ -1523,7 +1763,7 @@
     <div class="s-head has-finding">
       <div class="s-finding-row">
         <div class="s-finding-title"><span class="s-finding-pill">Finding</span></div>
-        <div class="s-num">07 / 19</div>
+        <div class="s-num">07 / 22</div>
       </div>
       <h2 class="s-title">Galapagos Giant Tortoises: Neck & Shell <span class="s-title-zh">(加拉巴哥象龜)</span></h2>
     </div>
@@ -1548,13 +1788,12 @@
     </div>
   </section>
 
-
   <!-- ==================== 08. PART 4d: SOUTH AMERICAN FOSSILS (GLYPTODON vs ARMADILLO) ==================== -->
   <section class="slide" data-title="08｜Finding: South American Fossils — Glyptodon vs. Armadillo">
     <div class="s-head has-finding">
       <div class="s-finding-row">
         <div class="s-finding-title"><span class="s-finding-pill">Finding</span></div>
-        <div class="s-num">08 / 19</div>
+        <div class="s-num">08 / 22</div>
       </div>
       <h2 class="s-title">South American Fossils: Living vs. Extinct <span class="s-title-zh">(雕齒獸與犰狳)</span></h2>
     </div>
@@ -1595,7 +1834,7 @@
     <div class="s-head has-finding">
       <div class="s-finding-row">
         <div class="s-finding-title"><span class="s-finding-pill">Finding</span></div>
-        <div class="s-num">09 / 19</div>
+        <div class="s-num">09 / 22</div>
       </div>
       <h2 class="s-title">Artificial Selection in Pigeons <span class="s-title-zh">(人擇鴿子驗證天擇)</span></h2>
     </div>
@@ -1607,12 +1846,11 @@
     </div>
   </section>
 
-
   <!-- ==================== 10. PART 5b: MALTHUS POPULATION THEORY (MUSICAL CHAIRS GIF) ==================== -->
   <section class="slide" data-title="10｜🪑 Part 5b: Malthus's Population Theory (Musical Chairs)">
     <div class="s-head">
       <h2 class="s-title">Malthus's Population Theory <span class="s-title-zh">(馬爾薩斯的《人口論》)</span></h2>
-      <div class="s-num">10 / 19</div>
+      <div class="s-num">10 / 22</div>
     </div>
     <div class="s-body">
       <div class="split-img" style="grid-template-columns:1.05fr 0.95fr;gap:44px;">
@@ -1639,12 +1877,11 @@
     </div>
   </section>
 
-  <!-- ==================== 12. PART 6: NATURAL SELECTION FLOWCHART (ANIMATED BEETLE CYCLE) ==================== -->
   <!-- ==================== 12. PART 5d: INTERACTIVE HORIZONTAL EVOLUTIONARY HISTORY TIMELINE ==================== -->
   <section class="slide" id="slide-ns" data-title="11｜🎬 Part 6: Natural Selection Process (天擇說發生流程)">
     <div class="s-head">
       <h2 class="s-title" style="font-size:80px;">Natural Selection Process <span class="s-title-zh" style="font-size:44px;">(天擇說發生流程)</span></h2>
-      <div class="s-num">11 / 19</div>
+      <div class="s-num">11 / 22</div>
     </div>
 
     <div class="s-body" style="justify-content:space-between;gap:12px;">
@@ -1805,13 +2042,11 @@
     </div>
   </section>
 
-
-
   <!-- ==================== 13. PART 6b: WHAT IS EVOLUTION? (ORIGINAL SLIDE 29) ==================== -->
   <section class="slide" data-title="12｜🦒 Part 6b: Descent with modification (演化：後代和祖先之間特徵的改變過程)">
     <div class="s-head">
       <h2 class="s-title" style="font-size:90px;">Descent with modification <span class="s-title-zh" style="font-size:46px;">(演化的定義)</span></h2>
-      <div class="s-num">12 / 19</div>
+      <div class="s-num">12 / 22</div>
     </div>
     <div class="s-body" style="justify-content:space-between;gap:20px;">
       <!-- Main Definition Banner -->
@@ -1839,120 +2074,11 @@
     </div>
   </section>
 
-  <!-- ==================== 14. PART 6b: CONCEPT CHECK QUIZ (CHINESE-PRIMARY + CONCISE EN) ==================== -->
-  <section class="slide" data-title="13｜✅ Part 6b: Concept Check — 這是哪一派的說法？">
-    <div class="s-head">
-      <h2 class="s-title">這是哪一派的說法？ <span class="s-title-zh">(Concept Check)</span></h2>
-      <div class="s-num">13 / 19</div>
-    </div>
-    <div class="s-body" style="justify-content:space-between;gap:16px;">
-      <div class="quiz-stage-layout" id="theory-quiz">
-        <!-- Left: 4 Circular Question Number Buttons -->
-        <div class="quiz-nav-rail" id="q-nav-rail">
-          <button type="button" class="q-circle-btn active" id="qnav-0" onclick="selectTheoryQ(0)" aria-label="Question 1">1</button>
-          <button type="button" class="q-circle-btn" id="qnav-1" onclick="selectTheoryQ(1)" aria-label="Question 2">2</button>
-          <button type="button" class="q-circle-btn" id="qnav-2" onclick="selectTheoryQ(2)" aria-label="Question 3">3</button>
-          <button type="button" class="q-circle-btn" id="qnav-3" onclick="selectTheoryQ(3)" aria-label="Question 4">4</button>
-        </div>
-
-        <!-- Right: Large Single-Question Stage -->
-        <div class="q-stage-card" id="q-stage-card">
-          <div class="q-stage-head">
-            <span class="q-stage-badge" id="q-stage-badge">Question 1 / 4</span>
-            <span class="q-stage-status" id="q-stage-status">請作答</span>
-          </div>
-          <div class="q-stage-stmt" id="q-stage-stmt"></div>
-          <div class="q-stage-opts" id="q-stage-opts">
-            <button type="button" class="q-opt" data-choice="用進廢退說" onclick="checkTheoryQ('用進廢退說',this)">用進廢退說<span class="opt-en">Lamarckism</span></button>
-            <button type="button" class="q-opt" data-choice="神創論" onclick="checkTheoryQ('神創論',this)">神創論<span class="opt-en">Creationism</span></button>
-            <button type="button" class="q-opt" data-choice="天擇說" onclick="checkTheoryQ('天擇說',this)">天擇說<span class="opt-en">Natural Selection</span></button>
-            <button type="button" class="q-opt" data-choice="智能設計論" onclick="checkTheoryQ('智能設計論',this)">智能設計論<span class="opt-en">Intelligent Design</span></button>
-          </div>
-          <div class="q-fb" id="q-stage-fb">請點選最符合此敘述的學說…</div>
-        </div>
-      </div>
-
-      <div class="step-bar" style="margin-top:4px;">
-        <div class="en-body" style="font-size:32px;">
-          課堂檢核：<strong id="q-score" style="color:var(--forest);">0 / 4</strong>
-        </div>
-        <div class="ctrl-bar">
-          <button type="button" class="btn" style="font-size:24px;padding:10px 22px;" onclick="selectTheoryQ((curTheoryIdx + 3) % 4)">◀ 上一題</button>
-          <button type="button" class="btn royal" style="font-size:24px;padding:10px 22px;" onclick="selectTheoryQ((curTheoryIdx + 1) % 4)">下一題 ▶</button>
-          <button type="button" class="btn primary" style="font-size:24px;padding:10px 22px;" onclick="revealCurrentTheoryQ()">👁️ 公布本題答案</button>
-          <button type="button" class="btn" style="font-size:24px;padding:10px 22px;" onclick="resetTheoryQ()">↺ 重新作答</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== 14. MISUNDERSTANDING (MARCH OF PROGRESS O/X) ==================== -->
-  <section class="slide" id="slide-misunderstanding" data-title="14｜❓ Misunderstanding (演化的常見迷思)">
-    <div class="s-head">
-      <h2 class="s-title">Misunderstanding <span class="s-title-zh">(演化的常見迷思)</span></h2>
-      <div class="s-num">14 / 19</div>
-    </div>
-    <div class="s-body" style="justify-content:space-between;gap:20px;">
-      <div class="mis-stage">
-        <!-- Left: Circle (O) -->
-        <button type="button" id="mis-btn-o" class="mis-ox-btn" style="--ox-c:#16A34A;" onclick="pickMisOX('o')" aria-label="圈 (True)">◯</button>
-
-        <!-- Center: March of Progress Illustration + Central Question Overlay -->
-        <div class="mis-img-box">
-          <img src="media/misunderstanding_march.jpg" alt="Linear Monkey-to-Human Evolution Misconception">
-          <div class="mis-center-q">『把猴子養得夠久，就可以養出人？』</div>
-        </div>
-
-        <!-- Right: Cross (X) -->
-        <button type="button" id="mis-btn-x" class="mis-ox-btn" style="--ox-c:#E02448;" onclick="pickMisOX('x')" aria-label="叉 (False)">✕</button>
-      </div>
-
-      <div id="mis-fb" class="mis-fb-bar">
-        你覺得這句話是 ◯ 還是 ✕？點擊左右符號揭曉答案！
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== 15. BOOK FEATURE: 人類這個不良品 ==================== -->
-  <section class="slide" id="slide-human-errors" data-title="15｜📖 人類這個不良品 (Human Errors)">
-    <div class="s-head">
-      <h2 class="s-title">人類這個不良品 <span class="s-title-zh">(Human Errors)</span></h2>
-      <div class="s-num">15 / 19</div>
-    </div>
-    <div class="s-body">
-      <div class="book-layout">
-        <!-- Left: Book Cover -->
-        <div class="book-cover-col">
-          <div class="book-cover-frame">
-            <img src="media/human_errors_cover.png" alt="人類這個不良品 書籍封面">
-          </div>
-          <div class="book-cover-cap">納森．蘭特 (Nathan H. Lents) 著 · 天下文化</div>
-        </div>
-
-        <!-- Right: Vertical Chinese Book Excerpt -->
-        <div class="book-vertical-card">
-          <div class="book-vertical-stage">
-            <div class="bv-ch">引言　看吧，大自然也會凸槌</div>
-            <div class="bv-line">人體缺點就像是人類演化史的明燈，</div>
-            <div class="bv-line">不只照亮過去，</div>
-            <div class="bv-line">也照亮了現在和未來。</div>
-            <div class="bv-dots">………</div>
-            <div class="bv-ch ch6">第六章　愚蠢的人哪</div>
-            <div class="bv-line">為什麼人類那麼愛「自行腦補」？</div>
-            <div class="bv-line">為什麼我們的想法、行為和記憶經常出錯？</div>
-            <div class="bv-em"><strong>為什麼演化作用讓青少年做蠢事？</strong></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== 10. PART 7: ALFRED RUSSEL WALLACE ==================== -->
   <!-- ==================== 15. PART 6c: WHAT IS MODIFICATION? (IG REEL + GAME QR) ==================== -->
-  <section class="slide" data-title="16｜🎬 Part 6c: Descent with modification (何謂修飾／改變 &amp; Game)">
+  <section class="slide" data-title="13｜🎬 Part 6c: Descent with modification (何謂修飾／改變 &amp; Game)">
     <div class="s-head">
       <h2 class="s-title" style="font-size:90px;">Descent with modification <span class="s-title-zh" style="font-size:46px;">(何謂修飾／改變)</span></h2>
-      <div class="s-num">16 / 19</div>
+      <div class="s-num">13 / 22</div>
     </div>
     <div class="s-body" style="position:relative;">
       <div class="mod-layout">
@@ -2006,18 +2132,570 @@
     </div>
   </section>
 
-  
+  <!-- ==================== 14. PART 6b: CONCEPT CHECK QUIZ (CHINESE-PRIMARY + CONCISE EN) ==================== -->
+  <section class="slide" data-title="14｜✅ Part 6b: Concept Check — 這是哪一派的說法？">
+    <div class="s-head">
+      <h2 class="s-title">這是哪一派的說法？ <span class="s-title-zh">(Concept Check)</span></h2>
+      <div class="s-num">14 / 22</div>
+    </div>
+    <div class="s-body" style="justify-content:space-between;gap:16px;">
+      <div class="quiz-stage-layout" id="theory-quiz">
+        <!-- Left: 4 Circular Question Number Buttons -->
+        <div class="quiz-nav-rail" id="q-nav-rail">
+          <button type="button" class="q-circle-btn active" id="qnav-0" onclick="selectTheoryQ(0)" aria-label="Question 1">1</button>
+          <button type="button" class="q-circle-btn" id="qnav-1" onclick="selectTheoryQ(1)" aria-label="Question 2">2</button>
+          <button type="button" class="q-circle-btn" id="qnav-2" onclick="selectTheoryQ(2)" aria-label="Question 3">3</button>
+          <button type="button" class="q-circle-btn" id="qnav-3" onclick="selectTheoryQ(3)" aria-label="Question 4">4</button>
+        </div>
 
+        <!-- Right: Large Single-Question Stage -->
+        <div class="q-stage-card" id="q-stage-card">
+          <div class="q-stage-head">
+            <span class="q-stage-badge" id="q-stage-badge">Question 1 / 4</span>
+            <span class="q-stage-status" id="q-stage-status">請作答</span>
+          </div>
+          <div class="q-stage-stmt" id="q-stage-stmt"></div>
+          <div class="q-stage-opts" id="q-stage-opts">
+            <button type="button" class="q-opt" data-choice="用進廢退說" onclick="checkTheoryQ('用進廢退說',this)">用進廢退說<span class="opt-en">Lamarckism</span></button>
+            <button type="button" class="q-opt" data-choice="神創論" onclick="checkTheoryQ('神創論',this)">神創論<span class="opt-en">Creationism</span></button>
+            <button type="button" class="q-opt" data-choice="天擇說" onclick="checkTheoryQ('天擇說',this)">天擇說<span class="opt-en">Natural Selection</span></button>
+            <button type="button" class="q-opt" data-choice="智能設計論" onclick="checkTheoryQ('智能設計論',this)">智能設計論<span class="opt-en">Intelligent Design</span></button>
+          </div>
+          <div class="q-fb" id="q-stage-fb">請點選最符合此敘述的學說…</div>
+        </div>
+      </div>
+
+      <div class="step-bar" style="margin-top:4px;">
+        <div class="en-body" style="font-size:32px;">
+          課堂檢核：<strong id="q-score" style="color:var(--forest);">0 / 4</strong>
+        </div>
+        <div class="ctrl-bar">
+          <button type="button" class="btn" style="font-size:24px;padding:10px 22px;" onclick="selectTheoryQ((curTheoryIdx + 3) % 4)">◀ 上一題</button>
+          <button type="button" class="btn royal" style="font-size:24px;padding:10px 22px;" onclick="selectTheoryQ((curTheoryIdx + 1) % 4)">下一題 ▶</button>
+          <button type="button" class="btn primary" style="font-size:24px;padding:10px 22px;" onclick="revealCurrentTheoryQ()">👁️ 公布本題答案</button>
+          <button type="button" class="btn" style="font-size:24px;padding:10px 22px;" onclick="resetTheoryQ()">↺ 重新作答</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 14. MODERN THEORY OF EVOLUTION: DUAL-TRACK TIMELINE ==================== -->
+  <section class="slide" id="slide-modern-tl" data-title="15｜🧬 Modern Theory of Evolution (現代演化理論：雙軌時間軸)">
+    <div class="s-head">
+      <h2 class="s-title" style="font-size:84px;">Modern Theory of Evolution <span class="s-title-zh" style="font-size:48px;">(現代演化理論)</span></h2>
+      <div class="s-num">15 / 22</div>
+    </div>
+
+    <div class="s-body" style="justify-content:space-between;gap:14px;">
+      <!-- Top Legend + Pan Controls -->
+      <div class="mte-top">
+        <div class="mte-legends">
+          <div class="mte-leg-pill" style="--leg-c:#D48A00;">
+            <span class="mte-leg-dot"></span>
+            <span>演化理論的發展</span>
+          </div>
+          <div class="mte-leg-pill" style="--leg-c:#307351;">
+            <span class="mte-leg-dot"></span>
+            <span>遺傳學的發展</span>
+          </div>
+        </div>
+        <div class="mte-actions">
+          <button type="button" class="btn" style="font-size:24px;padding:8px 22px;" onclick="panMteTimeline(-1)" aria-label="往左">◀</button>
+          <button type="button" class="btn royal" style="font-size:24px;padding:8px 22px;" onclick="panMteTimeline(1)" aria-label="往右">▶</button>
+        </div>
+      </div>
+
+      <!-- Synchronized Horizontal Dual-Track Timeline -->
+      <div class="mte-stage">
+        <div id="mte-tl-track" class="mte-track" tabindex="0" aria-label="現代演化理論雙軌時間軸">
+          <div class="mte-canvas">
+            <!-- Two Different-Colored Parallel Arrows -->
+            <div class="mte-arrow-bar evo" aria-hidden="true"></div>
+            <div class="mte-arrow-bar gen" aria-hidden="true"></div>
+
+            <!-- Col 1: 1809 (Top: Evolution) -->
+            <div class="mte-col" style="left:230px;--mc:#D48A00;">
+              <div class="mte-col-guide"></div>
+              <article class="mte-card top-card">
+                <div class="mte-card-top"><span class="mte-year">1809</span><span class="mte-icon">👶</span></div>
+                <div class="mte-zh">達爾文出生</div>
+                <div class="mte-en">Charles Darwin Born</div>
+              </article>
+              <div class="mte-stem up"></div>
+              <div class="mte-dot top-dot"></div>
+            </div>
+
+            <!-- Col 2: 1822 (Bottom: Genetics) -->
+            <div class="mte-col" style="left:590px;--mc:#307351;">
+              <div class="mte-col-guide"></div>
+              <div class="mte-dot bot-dot"></div>
+              <div class="mte-stem down"></div>
+              <article class="mte-card bot-card">
+                <div class="mte-card-top"><span class="mte-year">1822</span><span class="mte-icon">🌱</span></div>
+                <div class="mte-zh">孟德爾出生</div>
+                <div class="mte-en">Gregor Mendel Born</div>
+              </article>
+            </div>
+
+            <!-- Col 3: 1831–1836 (Top: Evolution) -->
+            <div class="mte-col" style="left:950px;--mc:#D48A00;">
+              <div class="mte-col-guide"></div>
+              <article class="mte-card top-card">
+                <div class="mte-card-top"><span class="mte-year">1831–1836</span><span class="mte-icon">⛵</span></div>
+                <div class="mte-zh">小獵犬號航行</div>
+                <div class="mte-en">HMS Beagle Voyage</div>
+              </article>
+              <div class="mte-stem up"></div>
+              <div class="mte-dot top-dot"></div>
+            </div>
+
+            <!-- Col 4: 1843 / 1847 (Bottom: Genetics) -->
+            <div class="mte-col" style="left:1310px;--mc:#307351;">
+              <div class="mte-col-guide"></div>
+              <div class="mte-dot bot-dot"></div>
+              <div class="mte-stem down"></div>
+              <article class="mte-card bot-card">
+                <div class="mte-card-top"><span class="mte-year">1843 / 1847</span><span class="mte-icon">⛪</span></div>
+                <div class="mte-zh">孟德爾成為神父</div>
+                <div class="mte-en">Entered Monastery &amp; Ordained</div>
+              </article>
+            </div>
+
+            <!-- Col 5: 1858 (Top: Evolution) -->
+            <div class="mte-col" style="left:1670px;--mc:#D48A00;">
+              <div class="mte-col-guide"></div>
+              <article class="mte-card top-card">
+                <div class="mte-card-top"><span class="mte-year">1858</span><span class="mte-icon">🦋</span></div>
+                <div class="mte-zh">華萊士的研究</div>
+                <div class="mte-en">Wallace's Research &amp; Co-publication</div>
+              </article>
+              <div class="mte-stem up"></div>
+              <div class="mte-dot top-dot"></div>
+            </div>
+
+            <!-- Col 6: 1859 (Top: Evolution) -->
+            <div class="mte-col" style="left:2040px;--mc:#D48A00;">
+              <div class="mte-col-guide"></div>
+              <article class="mte-card top-card">
+                <div class="mte-card-top"><span class="mte-year">1859</span><span class="mte-icon">📖</span></div>
+                <div class="mte-zh">達爾文發表演化論</div>
+                <div class="mte-en">On the Origin of Species</div>
+              </article>
+              <div class="mte-stem up"></div>
+              <div class="mte-dot top-dot"></div>
+            </div>
+
+            <!-- Col 7: 1865–1866 (Aligned! Top: Missing Question / Bottom: Mendel Publishes) -->
+            <div class="mte-col" style="left:2440px;width:380px;">
+              <div class="mte-col-guide"></div>
+              <!-- Top: Evolution's Unanswered Question -->
+              <article class="mte-card top-card is-question" style="--mc:#E02448;">
+                <div class="mte-en">"Why are traits inherited?"</div>
+                <div class="mte-zh">為何性狀會遺傳？</div>
+              </article>
+              <div class="mte-stem up" style="--mc:#E02448;"></div>
+              <div class="mte-dot top-dot" style="--mc:#E02448;"></div>
+              <div class="mte-q-bridge" aria-hidden="true"></div>
+              <!-- Bottom: Mendel's Laws of Inheritance -->
+              <div class="mte-dot bot-dot" style="--mc:#307351;"></div>
+              <div class="mte-stem down" style="--mc:#307351;"></div>
+              <article class="mte-card bot-card" style="--mc:#307351;">
+                <div class="mte-card-top"><span class="mte-year">1865–1866</span><span class="mte-icon">🫛</span></div>
+                <div class="mte-zh">孟德爾發表遺傳學說</div>
+                <div class="mte-en">Mendel's Laws of Inheritance</div>
+              </article>
+            </div>
+
+            <!-- Col 8: 1902–1903 (Bottom: Genetics) -->
+            <div class="mte-col" style="left:2850px;--mc:#0D9488;">
+              <div class="mte-col-guide"></div>
+              <div class="mte-dot bot-dot"></div>
+              <div class="mte-stem down"></div>
+              <article class="mte-card bot-card">
+                <div class="mte-card-top"><span class="mte-year">1902–1903</span><span class="mte-icon">🧬</span></div>
+                <div class="mte-zh">遺傳的染色體學說</div>
+                <div class="mte-en">Chromosome Theory of Inheritance</div>
+              </article>
+            </div>
+
+            <!-- Col 9: 1905 (Bottom: Genetics) -->
+            <div class="mte-col" style="left:3220px;--mc:#1D70B8;">
+              <div class="mte-col-guide"></div>
+              <div class="mte-dot bot-dot"></div>
+              <div class="mte-stem down"></div>
+              <article class="mte-card bot-card">
+                <div class="mte-card-top"><span class="mte-year">1905</span><span class="mte-icon">▦</span></div>
+                <div class="mte-zh">棋盤方格法發明</div>
+                <div class="mte-en">Punnett Square Invented</div>
+              </article>
+            </div>
+
+            <!-- Col 10: 1953 (Bottom: Genetics) -->
+            <div class="mte-col" style="left:3590px;--mc:#3259A8;">
+              <div class="mte-col-guide"></div>
+              <div class="mte-dot bot-dot"></div>
+              <div class="mte-stem down"></div>
+              <article class="mte-card bot-card">
+                <div class="mte-card-top"><span class="mte-year">1953</span><span class="mte-icon">🔬</span></div>
+                <div class="mte-zh">DNA 結構的發現</div>
+                <div class="mte-en">DNA Double Helix Discovered</div>
+              </article>
+            </div>
+
+            <!-- Convergence SVG: Both Arrows Merge into Modern Theory of Evolution -->
+            <svg class="mte-merge-svg" viewBox="0 0 290 162" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="mteMergeGrad" gradientUnits="userSpaceOnUse" x1="176" y1="81" x2="254" y2="81">
+                  <stop offset="0%" stop-color="#7C3AED"/>
+                  <stop offset="100%" stop-color="#4F46E5"/>
+                </linearGradient>
+              </defs>
+              <!-- Top Evolution track curving down to center -->
+              <path d="M 0 41 C 88 41, 112 81, 178 81" fill="none" stroke="#E02448" stroke-width="14" stroke-linecap="round"/>
+              <!-- Bottom Genetics track curving up to center -->
+              <path d="M 0 121 C 88 121, 112 81, 178 81" fill="none" stroke="#3259A8" stroke-width="14" stroke-linecap="round"/>
+              <!-- Unified Merged Arrow Shaft -->
+              <rect x="176" y="71" width="78" height="20" rx="10" fill="url(#mteMergeGrad)"/>
+              <!-- Unified Arrowhead -->
+              <polygon points="242,54 288,81 242,108" fill="#4F46E5"/>
+              <!-- Glowing Merge Junction Node -->
+              <circle cx="176" cy="81" r="14" fill="#FFFFFF" stroke="#7C3AED" stroke-width="6"/>
+            </svg>
+
+            <!-- Final Converged Hero Card -->
+            <article class="mte-final-card">
+              <div class="mte-final-en" style="font-size:44px;">Modern Theory of Evolution</div>
+              <div class="mte-final-zh" style="font-size:40px;">現代演化理論</div>
+            </article>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Scrubber -->
+      <div class="mte-scrubber">
+        <input id="mte-tl-slider" class="mte-range" type="range" min="0" max="1000" value="0" aria-label="雙軌時間軸滑桿">
+        <span class="mte-scrub-pct" id="mte-tl-pct">0%</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 15. MODERN THEORY OF EVOLUTION: VISUAL FLOW ==================== -->
+  <section class="slide" id="slide-modern-flow" data-title="16｜🧬 Modern Theory of Evolution (DNA → 性狀 → 適應力)">
+    <div class="s-head">
+      <h2 class="s-title" style="font-size:84px;">Modern Theory of Evolution <span class="s-title-zh" style="font-size:48px;">(現代演化理論)</span></h2>
+      <div class="s-num">16 / 22</div>
+    </div>
+
+    <div class="s-body">
+      <div class="mte-flow-grid">
+
+        <!-- STAGE 1: DNA序列不同 -->
+        <div class="mte-flow-card" style="--fc:#3259A8;">
+          <div class="mte-flow-svg-wrap">
+            <svg class="mte-flow-svg" viewBox="0 0 460 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="兩條 DNA 序列出現鹼基差異">
+              <rect x="8" y="8" width="444" height="484" rx="26" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="3"/>
+
+              <!-- Left DNA Strand (Normal) -->
+              <g transform="translate(36, 36)">
+                <rect x="0" y="0" width="176" height="428" rx="20" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2.5"/>
+
+                <!-- Helix Backbones -->
+                <path d="M 42 74 C 14 134, 162 194, 42 254 C 14 314, 162 374, 42 406" fill="none" stroke="#3259A8" stroke-width="11" stroke-linecap="round"/>
+                <path d="M 134 74 C 162 134, 14 194, 134 254 C 162 314, 14 374, 134 406" fill="none" stroke="#60A5FA" stroke-width="11" stroke-linecap="round"/>
+                <!-- Base Pair Rungs -->
+                <line x1="46" y1="100" x2="130" y2="100" stroke="#94A3B8" stroke-width="8" stroke-linecap="round"/>
+                <text x="88" y="95" text-anchor="middle" font-family="monospace" font-size="20" font-weight="900" fill="#334155">A — T</text>
+
+                <line x1="56" y1="164" x2="120" y2="164" stroke="#94A3B8" stroke-width="8" stroke-linecap="round"/>
+                <text x="88" y="159" text-anchor="middle" font-family="monospace" font-size="20" font-weight="900" fill="#334155">G — C</text>
+
+                <!-- Matching site (Normal C-G) -->
+                <rect x="20" y="204" width="136" height="48" rx="12" fill="#EFF6FF" stroke="#3259A8" stroke-width="3"/>
+                <text x="88" y="236" text-anchor="middle" font-family="monospace" font-size="26" font-weight="900" fill="#3259A8">C — G</text>
+
+                <line x1="56" y1="294" x2="120" y2="294" stroke="#94A3B8" stroke-width="8" stroke-linecap="round"/>
+                <text x="88" y="289" text-anchor="middle" font-family="monospace" font-size="20" font-weight="900" fill="#334155">T — A</text>
+
+                <line x1="46" y1="358" x2="130" y2="358" stroke="#94A3B8" stroke-width="8" stroke-linecap="round"/>
+                <text x="88" y="353" text-anchor="middle" font-family="monospace" font-size="20" font-weight="900" fill="#334155">A — T</text>
+              </g>
+
+              <!-- Not-equal badge in center -->
+              <circle cx="230" cy="264" r="24" fill="#E02448"/>
+              <text x="230" y="274" text-anchor="middle" font-size="30" font-weight="900" fill="#FFFFFF">≠</text>
+
+              <!-- Right DNA Strand (Mutated / Different) -->
+              <g transform="translate(248, 36)">
+                <rect x="0" y="0" width="176" height="428" rx="20" fill="#FFFFFF" stroke="#E02448" stroke-width="3"/>
+
+                <!-- Helix Backbones -->
+                <path d="M 42 74 C 14 134, 162 194, 42 254 C 14 314, 162 374, 42 406" fill="none" stroke="#307351" stroke-width="11" stroke-linecap="round"/>
+                <path d="M 134 74 C 162 134, 14 194, 134 254 C 162 314, 14 374, 134 406" fill="none" stroke="#34D399" stroke-width="11" stroke-linecap="round"/>
+                <!-- Base Pair Rungs -->
+                <line x1="46" y1="100" x2="130" y2="100" stroke="#94A3B8" stroke-width="8" stroke-linecap="round"/>
+                <text x="88" y="95" text-anchor="middle" font-family="monospace" font-size="20" font-weight="900" fill="#334155">A — T</text>
+
+                <line x1="56" y1="164" x2="120" y2="164" stroke="#94A3B8" stroke-width="8" stroke-linecap="round"/>
+                <text x="88" y="159" text-anchor="middle" font-family="monospace" font-size="20" font-weight="900" fill="#334155">G — C</text>
+
+                <!-- Highlighted Different Base Pair (T-A) -->
+                <rect x="16" y="200" width="144" height="56" rx="14" fill="#FEE2E2" stroke="#E02448" stroke-width="4"/>
+                <text x="88" y="237" text-anchor="middle" font-family="monospace" font-size="28" font-weight="900" fill="#E02448">T — A</text>
+
+                <line x1="56" y1="294" x2="120" y2="294" stroke="#94A3B8" stroke-width="8" stroke-linecap="round"/>
+                <text x="88" y="289" text-anchor="middle" font-family="monospace" font-size="20" font-weight="900" fill="#334155">T — A</text>
+
+                <line x1="46" y1="358" x2="130" y2="358" stroke="#94A3B8" stroke-width="8" stroke-linecap="round"/>
+                <text x="88" y="353" text-anchor="middle" font-family="monospace" font-size="20" font-weight="900" fill="#334155">A — T</text>
+              </g>
+            </svg>
+          </div>
+          <div class="mte-flow-label">
+            <div class="mte-flow-zh" style="font-size:52px;">DNA 序列不同</div>
+          </div>
+        </div>
+
+        <!-- Arrow 1 -->
+        <div class="mte-flow-arrow" aria-hidden="true">
+          <svg width="74" height="74" viewBox="0 0 74 74">
+            <path d="M 8 27 L 42 27 L 42 12 L 68 37 L 42 62 L 42 47 L 8 47 Z" fill="#3259A8"/>
+          </svg>
+        </div>
+
+        <!-- STAGE 2: 性狀不同 -->
+        <div class="mte-flow-card" style="--fc:#D48A00;">
+          <div class="mte-flow-svg-wrap">
+            <svg class="mte-flow-svg" viewBox="0 0 460 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="表現出不同體色性狀的胡椒蛾">
+              <rect x="8" y="8" width="444" height="484" rx="26" fill="#FFFBEB" stroke="#FCD34D" stroke-width="3"/>
+
+              <!-- Top Panel: Light Moth (from DNA A) -->
+              <g transform="translate(30, 30)">
+                <rect x="0" y="0" width="400" height="202" rx="22" fill="#FFFFFF" stroke="#94A3B8" stroke-width="3"/>
+
+                <!-- Light Peppered Moth -->
+                <g transform="translate(215, 112)">
+                  <!-- Forewings -->
+                  <path d="M 0 -22 C -54 -68, -138 -52, -130 6 C -122 42, -52 38, 0 10 Z" fill="#F1F5F9" stroke="#475569" stroke-width="4"/>
+                  <path d="M 0 -22 C 54 -68, 138 -52, 130 6 C 122 42, 52 38, 0 10 Z" fill="#F1F5F9" stroke="#475569" stroke-width="4"/>
+                  <!-- Hindwings -->
+                  <path d="M 0 6 C -48 16, -98 56, -64 74 C -36 86, -12 58, 0 38 Z" fill="#E2E8F0" stroke="#475569" stroke-width="3.5"/>
+                  <path d="M 0 6 C 48 16, 98 56, 64 74 C 36 86, 12 58, 0 38 Z" fill="#E2E8F0" stroke="#475569" stroke-width="3.5"/>
+                  <!-- Light Speckles -->
+                  <circle cx="-68" cy="-16" r="5" fill="#64748B"/><circle cx="-94" cy="2" r="4" fill="#64748B"/><circle cx="-46" cy="4" r="4" fill="#94A3B8"/>
+                  <circle cx="68" cy="-16" r="5" fill="#64748B"/><circle cx="94" cy="2" r="4" fill="#64748B"/><circle cx="46" cy="4" r="4" fill="#94A3B8"/>
+                  <!-- Body & Antennae -->
+                  <ellipse cx="0" cy="8" rx="13" ry="44" fill="#CBD5E1" stroke="#334155" stroke-width="3.5"/>
+                  <circle cx="0" cy="-34" r="11" fill="#94A3B8" stroke="#334155" stroke-width="3"/>
+                  <path d="M -6 -43 Q -22 -64 -34 -62" fill="none" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M 6 -43 Q 22 -64 34 -62" fill="none" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+                </g>
+              </g>
+
+              <!-- VS / ≠ separator -->
+              <circle cx="230" cy="250" r="24" fill="#D48A00"/>
+              <text x="230" y="260" text-anchor="middle" font-size="30" font-weight="900" fill="#FFFFFF">≠</text>
+
+              <!-- Bottom Panel: Dark Moth (from DNA B) -->
+              <g transform="translate(30, 268)">
+                <rect x="0" y="0" width="400" height="202" rx="22" fill="#FFFFFF" stroke="#307351" stroke-width="3"/>
+
+                <!-- Dark Peppered Moth -->
+                <g transform="translate(215, 112)">
+                  <!-- Forewings -->
+                  <path d="M 0 -22 C -54 -68, -138 -52, -130 6 C -122 42, -52 38, 0 10 Z" fill="#1E293B" stroke="#0F172A" stroke-width="4"/>
+                  <path d="M 0 -22 C 54 -68, 138 -52, 130 6 C 122 42, 52 38, 0 10 Z" fill="#1E293B" stroke="#0F172A" stroke-width="4"/>
+                  <!-- Hindwings -->
+                  <path d="M 0 6 C -48 16, -98 56, -64 74 C -36 86, -12 58, 0 38 Z" fill="#334155" stroke="#0F172A" stroke-width="3.5"/>
+                  <path d="M 0 6 C 48 16, 98 56, 64 74 C 36 86, 12 58, 0 38 Z" fill="#334155" stroke="#0F172A" stroke-width="3.5"/>
+                  <!-- Subtle wing sheen -->
+                  <circle cx="-68" cy="-16" r="5" fill="#475569"/><circle cx="-94" cy="2" r="4" fill="#475569"/>
+                  <circle cx="68" cy="-16" r="5" fill="#475569"/><circle cx="94" cy="2" r="4" fill="#475569"/>
+                  <!-- Body & Antennae -->
+                  <ellipse cx="0" cy="8" rx="13" ry="44" fill="#0F172A" stroke="#020617" stroke-width="3.5"/>
+                  <circle cx="0" cy="-34" r="11" fill="#1E293B" stroke="#020617" stroke-width="3"/>
+                  <path d="M -6 -43 Q -22 -64 -34 -62" fill="none" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M 6 -43 Q 22 -64 34 -62" fill="none" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <div class="mte-flow-label">
+            <div class="mte-flow-zh" style="font-size:52px;">性狀不同</div>
+          </div>
+        </div>
+
+        <!-- Arrow 2 -->
+        <div class="mte-flow-arrow" aria-hidden="true">
+          <svg width="74" height="74" viewBox="0 0 74 74">
+            <path d="M 8 27 L 42 27 L 42 12 L 68 37 L 42 62 L 42 47 L 8 47 Z" fill="#307351"/>
+          </svg>
+        </div>
+
+        <!-- STAGE 3: 適應力不同 -->
+        <div class="mte-flow-card" style="--fc:#307351;">
+          <div class="mte-flow-svg-wrap">
+            <svg class="mte-flow-svg" viewBox="0 0 460 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="深色樹幹環境中深色蛾隱蔽存活而淺色蛾易被捕食">
+              <!-- Dark Tree Bark Background -->
+              <defs>
+                <linearGradient id="mteBarkGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#1E293B"/>
+                  <stop offset="35%" stop-color="#273244"/>
+                  <stop offset="70%" stop-color="#1B2432"/>
+                  <stop offset="100%" stop-color="#111827"/>
+                </linearGradient>
+              </defs>
+              <rect x="8" y="8" width="444" height="484" rx="26" fill="url(#mteBarkGrad)" stroke="#0F172A" stroke-width="4"/>
+              <!-- Tree Bark Texture Lines -->
+              <path d="M 62 20 Q 50 150 68 290 T 56 480" fill="none" stroke="#334155" stroke-width="5" opacity="0.55"/>
+              <path d="M 148 16 Q 162 170 142 320 T 156 484" fill="none" stroke="#0F172A" stroke-width="6" opacity="0.65"/>
+              <path d="M 278 20 Q 264 180 286 330 T 270 480" fill="none" stroke="#334155" stroke-width="5" opacity="0.5"/>
+              <path d="M 382 18 Q 396 140 374 280 T 390 482" fill="none" stroke="#0F172A" stroke-width="6" opacity="0.65"/>
+
+              <!-- TOP HALF: Light Moth stands out -> Predator targets (Low Fitness ✕) -->
+              <g transform="translate(152, 134)">
+                <!-- Spotlight / conspicuous dashed ring -->
+                <circle cx="0" cy="4" r="96" fill="none" stroke="#FB7185" stroke-width="4" stroke-dasharray="10 8"/>
+                <!-- Light Moth -->
+                <g transform="scale(0.68)">
+                  <path d="M 0 -22 C -54 -68, -138 -52, -130 6 C -122 42, -52 38, 0 10 Z" fill="#F8FAFC" stroke="#475569" stroke-width="4"/>
+                  <path d="M 0 -22 C 54 -68, 138 -52, 130 6 C 122 42, 52 38, 0 10 Z" fill="#F8FAFC" stroke="#475569" stroke-width="4"/>
+                  <path d="M 0 6 C -48 16, -98 56, -64 74 C -36 86, -12 58, 0 38 Z" fill="#E2E8F0" stroke="#475569" stroke-width="3.5"/>
+                  <path d="M 0 6 C 48 16, 98 56, 64 74 C 36 86, 12 58, 0 38 Z" fill="#E2E8F0" stroke="#475569" stroke-width="3.5"/>
+                  <ellipse cx="0" cy="8" rx="13" ry="44" fill="#CBD5E1" stroke="#334155" stroke-width="3.5"/>
+                  <circle cx="0" cy="-34" r="11" fill="#94A3B8" stroke="#334155" stroke-width="3"/>
+                </g>
+              </g>
+
+              <!-- Swooping Bird Predator aiming at Light Moth -->
+              <g transform="translate(344, 96)">
+                <path d="M -56 18 C -28 -26, 26 -36, 70 -18 C 36 -8, 18 6, 4 22 C 26 24, 52 34, 68 48 C 28 48, -10 38, -36 28 L -64 38 Z" fill="#F59E0B" stroke="#78350F" stroke-width="3.5"/>
+                <circle cx="-30" cy="14" r="5" fill="#1E293B"/>
+                <!-- Target Arrow -->
+                <path d="M -70 28 L -102 36" stroke="#FB7185" stroke-width="5" stroke-linecap="round" stroke-dasharray="6 6"/>
+              </g>
+
+              <!-- Low Fitness Badge (✕) -->
+              <g transform="translate(370, 198)">
+                <circle cx="0" cy="0" r="36" fill="#E02448" stroke="#FFFFFF" stroke-width="4"/>
+                <text x="0" y="13" text-anchor="middle" font-size="42" font-weight="900" fill="#FFFFFF">✕</text>
+              </g>
+
+              <!-- Divider -->
+              <line x1="34" y1="258" x2="426" y2="258" stroke="#475569" stroke-width="2.5" stroke-dasharray="8 8" opacity="0.7"/>
+
+              <!-- BOTTOM HALF: Dark Moth camouflaged on dark bark -> Survives (High Fitness ✓) -->
+              <g transform="translate(178, 372)">
+                <!-- Subtle camouflage shield ring -->
+                <circle cx="0" cy="4" r="96" fill="rgba(52,211,153,0.10)" stroke="#34D399" stroke-width="4"/>
+                <!-- Dark Moth blending in -->
+                <g transform="scale(0.68)">
+                  <path d="M 0 -22 C -54 -68, -138 -52, -130 6 C -122 42, -52 38, 0 10 Z" fill="#1E293B" stroke="#475569" stroke-width="3"/>
+                  <path d="M 0 -22 C 54 -68, 138 -52, 130 6 C 122 42, 52 38, 0 10 Z" fill="#1E293B" stroke="#475569" stroke-width="3"/>
+                  <path d="M 0 6 C -48 16, -98 56, -64 74 C -36 86, -12 58, 0 38 Z" fill="#1E293B" stroke="#475569" stroke-width="3"/>
+                  <path d="M 0 6 C 48 16, 98 56, 64 74 C 36 86, 12 58, 0 38 Z" fill="#1E293B" stroke="#475569" stroke-width="3"/>
+                  <ellipse cx="0" cy="8" rx="13" ry="44" fill="#0F172A" stroke="#475569" stroke-width="3"/>
+                  <circle cx="0" cy="-34" r="11" fill="#1E293B" stroke="#475569" stroke-width="2.5"/>
+                </g>
+              </g>
+
+              <!-- High Fitness Badge (✓) -->
+              <g transform="translate(370, 376)">
+                <circle cx="0" cy="0" r="36" fill="#22C55E" stroke="#FFFFFF" stroke-width="4"/>
+                <text x="0" y="14" text-anchor="middle" font-size="44" font-weight="900" fill="#FFFFFF">✓</text>
+              </g>
+            </svg>
+          </div>
+          <div class="mte-flow-label">
+            <div class="mte-flow-zh" style="font-size:52px;">適應力不同</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 14. MISUNDERSTANDING (MARCH OF PROGRESS O/X) ==================== -->
+  <section class="slide" id="slide-misunderstanding" data-title="17｜❓ Misunderstanding (演化的常見迷思)">
+    <div class="s-head">
+      <h2 class="s-title">Misunderstanding <span class="s-title-zh">(演化的常見迷思)</span></h2>
+      <div class="s-num">17 / 22</div>
+    </div>
+    <div class="s-body" style="justify-content:space-between;gap:20px;">
+      <div class="mis-stage">
+        <!-- Left: Circle (O) -->
+        <button type="button" id="mis-btn-o" class="mis-ox-btn" style="--ox-c:#16A34A;" onclick="pickMisOX('o')" aria-label="圈 (True)">◯</button>
+
+        <!-- Center: March of Progress Illustration + Central Question Overlay -->
+        <div class="mis-img-box">
+          <img src="media/misunderstanding_march.jpg" alt="Linear Monkey-to-Human Evolution Misconception">
+          <div class="mis-center-q">『把猴子養得夠久，就可以養出人？』</div>
+        </div>
+
+        <!-- Right: Cross (X) -->
+        <button type="button" id="mis-btn-x" class="mis-ox-btn" style="--ox-c:#E02448;" onclick="pickMisOX('x')" aria-label="叉 (False)">✕</button>
+      </div>
+
+      <div id="mis-fb" class="mis-fb-bar">
+        你覺得這句話是 ◯ 還是 ✕？點擊左右符號揭曉答案！
+      </div>
+    </div>
+  </section>
+
+    <!-- ==================== 17. SEXUAL SELECTION (性擇、補充) ==================== -->
+  <section class="slide" id="slide-sexual-selection" data-title="18｜🦚 Sexual Selection (性擇、補充)">
+    <div class="s-head">
+      <h2 class="s-title">Sexual Selection <span class="s-title-zh">(性擇、補充)</span></h2>
+      <div class="s-num">18 / 22</div>
+    </div>
+    <div class="s-body" style="align-items:center;justify-content:center;padding:8px 0;">
+      <div style="height:100%;max-height:800px;aspect-ratio:1/1;background:#FFFFFF;border:4px solid var(--line-strong);border-radius:28px;overflow:hidden;box-shadow:0 20px 50px rgba(34,23,32,.14);display:flex;align-items:center;justify-content:center;">
+        <img src="data:image/jpeg;base64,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" alt="Sexual Selection" style="width:100%;height:100%;object-fit:contain;display:block;">
+      </div>
+    </div>
+  </section>
+<section class="slide" id="slide-human-errors" data-title="19｜📖 人類這個不良品 (Human Errors)">
+    <div class="s-head">
+      <h2 class="s-title">人類這個不良品 <span class="s-title-zh">(Human Errors)</span></h2>
+      <div class="s-num">19 / 22</div>
+    </div>
+    <div class="s-body">
+      <div class="book-layout">
+        <!-- Left: Book Cover -->
+        <div class="book-cover-col">
+          <div class="book-cover-frame">
+            <img src="media/human_errors_cover.png" alt="人類這個不良品 書籍封面">
+          </div>
+          <div class="book-cover-cap">納森．蘭特 (Nathan H. Lents) 著 · 天下文化</div>
+        </div>
+
+        <!-- Right: Vertical Chinese Book Excerpt -->
+        <div class="book-vertical-card">
+          <div class="book-vertical-stage">
+            <div class="bv-ch">引言　看吧，大自然也會凸槌</div>
+            <div class="bv-line">人體缺點就像是人類演化史的明燈，</div>
+            <div class="bv-line">不只照亮過去，</div>
+            <div class="bv-line">也照亮了現在和未來。</div>
+            <div class="bv-dots">………</div>
+            <div class="bv-ch ch6">第六章　愚蠢的人哪</div>
+            <div class="bv-line">為什麼人類那麼愛「自行腦補」？</div>
+            <div class="bv-line">為什麼我們的想法、行為和記憶經常出錯？</div>
+            <div class="bv-em"><strong>為什麼演化作用讓青少年做蠢事？</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- ==================== 16. TEST: GMO / BREEDING / AI (BLUR-MASK QUIZ) ==================== -->
-  <section class="slide" id="slide-test-gmo" data-title="17｜🧪 Test: GMO / Breeding (育種) / AI">
+  <section class="slide" id="slide-test-gmo" data-title="20｜🧪 Test: GMO / Breeding (育種) / AI">
     <div class="s-head">
       <div style="display:flex;align-items:baseline;gap:20px;">
         <h2 class="s-title" style="font-size:96px;">Test <span class="s-title-zh" style="font-size:46px;">(GMO · Breeding 育種 · AI)</span></h2>
       </div>
       <div style="display:flex;align-items:center;gap:18px;">
         <button type="button" class="btn primary" style="font-size:26px;padding:10px 24px;" onclick="toggleAllBlurInSlide(this)">👁️ Reveal / Hide All</button>
-        <div class="s-num">17 / 19</div>
+        <div class="s-num">20 / 22</div>
       </div>
     </div>
 
@@ -2084,11 +2762,10 @@
       </div>
     </div>
   </section>
-
-  <section class="slide" data-title="18｜📜 History of Evolutionary Thought (演化科學史時間軸)">
+  <section class="slide" data-title="21｜📜 History of Evolutionary Thought (演化科學史時間軸)">
     <div class="s-head">
       <h2 class="s-title" style="font-size:80px;">History of Evolutionary Thought <span class="s-title-zh" style="font-size:44px;">(生物演化科學史：19世紀前→20世紀)</span></h2>
-      <div class="s-num">18 / 19</div>
+      <div class="s-num">21 / 22</div>
     </div>
 
     <div class="s-body" style="justify-content:space-between;">
@@ -2532,10 +3209,10 @@
   </section>
 
   <!-- ==================== 17. DARWIN AWARDS ==================== -->
-  <section class="slide" id="slide-darwin-awards" data-title="19｜🏆 Darwin Awards (達爾文獎)">
+  <section class="slide" id="slide-darwin-awards" data-title="22｜🏆 Darwin Awards (達爾文獎)">
     <div class="s-head">
       <h2 class="s-title">Darwin Awards <span class="s-title-zh">(達爾文獎)</span></h2>
-      <div class="s-num">19 / 19</div>
+      <div class="s-num">22 / 22</div>
     </div>
     <div class="s-body">
       <div class="da-grid">
@@ -2650,15 +3327,16 @@
     <button onclick="go(2)" style="border-color:#FFCA3A;color:#FDE047;">🦒 Lamarck</button>
     <button onclick="go(9)" style="border-color:#fb923c;color:#fdba74;">🪑 Malthus</button>
     <button onclick="go(10)" style="border-color:#4ADE80;color:#86EFAC;">🎬 Selection</button>
-    <button onclick="go(12)" style="border-color:#60A5FA;color:#93C5FD;">✅ Quiz</button>
-    <button onclick="go(17)" style="border-color:#34D399;color:#6EE7B7;">🗺️ Timeline</button>
-    <button onclick="go(18)" style="border-color:#FBBF24;color:#FDE68A;">🏆 Awards</button>
+    <button onclick="go(13)" style="border-color:#60A5FA;color:#93C5FD;">✅ Quiz</button>
+    <button onclick="go(14)" style="border-color:#C084FC;color:#E9D5FF;">🧬 Modern</button>
+    <button onclick="go(20)" style="border-color:#34D399;color:#6EE7B7;">🗺️ Timeline</button>
+    <button onclick="go(21)" style="border-color:#FBBF24;color:#FDE68A;">🏆 Awards</button>
     <button onclick="openVocabModal('Natural selection', false)" style="border-color:#93C5FD;color:#BFDBFE;">🔊 Vocab</button>
     <button onclick="toggleOverview()">Grid (O)</button>
     <button onclick="toggleFS()">Full (F)</button>
   </div>
   <div class="nav-handle" onclick="document.getElementById('nav-dock').classList.toggle('pinned')">
-    <span>☰</span><span id="nav-idx">1 / 19</span>
+    <span>☰</span><span id="nav-idx">1 / 22</span>
   </div>
 </div>
 
@@ -2764,7 +3442,7 @@ document.addEventListener('keydown', e => {
     if (ov && ov.classList.contains('open')) return;
     if (document.getElementById('vocab-modal')?.classList.contains('open')) return;
     if (document.getElementById('finch-video-modal')?.classList.contains('open')) return;
-    if (e.target && e.target.closest && (e.target.closest('#evo-tl-track') || e.target.closest('#evo-tl-slider') || e.target.closest('#evo-cmp-modal.open'))) return;
+    if (e.target && e.target.closest && (e.target.closest('#evo-tl-track') || e.target.closest('#evo-tl-slider') || e.target.closest('#mte-tl-track') || e.target.closest('#mte-tl-slider') || e.target.closest('#evo-cmp-modal.open'))) return;
     if (Math.abs(e.deltaY) < 18) return;
     const now = Date.now();
     if (now - lastWheelAt < 450) return;
@@ -2779,7 +3457,7 @@ document.addEventListener('keydown', e => {
     if (ov && ov.classList.contains('open')) return;
     if (document.getElementById('vocab-modal')?.classList.contains('open')) return;
     if (document.getElementById('finch-video-modal')?.classList.contains('open')) return;
-    if (e.target && e.target.closest && (e.target.closest('#evo-tl-track') || e.target.closest('#evo-tl-slider') || e.target.closest('#evo-cmp-modal.open'))) return;
+    if (e.target && e.target.closest && (e.target.closest('#evo-tl-track') || e.target.closest('#evo-tl-slider') || e.target.closest('#mte-tl-track') || e.target.closest('#mte-tl-slider') || e.target.closest('#evo-cmp-modal.open'))) return;
     if (e.touches.length !== 1) { touchActive = false; return; }
     touchStartX = e.touches[0].clientX;
     touchStartY = e.touches[0].clientY;
@@ -3468,6 +4146,79 @@ go(hm ? parseInt(hm[1], 10) - 1 : 0);
   syncFromTrack();
 })();
 
+
+
+// ==================== Slide 14: Modern Theory Dual-Track Timeline ====================
+(function initMteTimeline() {
+  const track = document.getElementById('mte-tl-track');
+  const slider = document.getElementById('mte-tl-slider');
+  const pctEl = document.getElementById('mte-tl-pct');
+  const badgeEl = document.getElementById('mte-tl-badge');
+  if (!track || !slider) return;
+
+  let isDown = false, startX = 0, startLeft = 0, fromSlider = false;
+
+  function syncFromTrack() {
+    const maxScroll = Math.max(1, track.scrollWidth - track.clientWidth);
+    const ratio = Math.min(1, Math.max(0, track.scrollLeft / maxScroll));
+    const val = Math.round(ratio * 1000);
+    if (!fromSlider) slider.value = String(val);
+    if (pctEl) pctEl.textContent = Math.round(ratio * 100) + '%';
+    if (badgeEl) {
+      if (ratio < 0.25) badgeEl.textContent = '1809–1847 萌芽期';
+      else if (ratio < 0.56) badgeEl.textContent = '1858–1866 交錯與謎題';
+      else if (ratio < 0.84) badgeEl.textContent = '1902–1953 遺傳與 DNA';
+      else badgeEl.textContent = '🧬 匯流：Modern Theory';
+    }
+  }
+
+  track.addEventListener('mousedown', e => {
+    if (e.button !== 0) return;
+    isDown = true;
+    track.classList.add('is-dragging');
+    const scale = parseFloat(getComputedStyle(deck).getPropertyValue('--deck-scale')) || 1;
+    startX = e.clientX / scale;
+    startLeft = track.scrollLeft;
+  });
+  function endDrag() {
+    if (!isDown) return;
+    isDown = false;
+    track.classList.remove('is-dragging');
+  }
+  window.addEventListener('mouseup', endDrag);
+  track.addEventListener('mouseleave', endDrag);
+  track.addEventListener('mousemove', e => {
+    if (!isDown) return;
+    e.preventDefault();
+    const scale = parseFloat(getComputedStyle(deck).getPropertyValue('--deck-scale')) || 1;
+    const x = e.clientX / scale;
+    track.scrollLeft = startLeft - (x - startX) * 1.25;
+  });
+
+  track.addEventListener('wheel', e => {
+    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+      e.preventDefault();
+      track.scrollLeft += e.deltaY * 1.5;
+    }
+  }, { passive: false });
+
+  track.addEventListener('scroll', syncFromTrack, { passive: true });
+
+  slider.addEventListener('input', () => {
+    fromSlider = true;
+    const val = Number(slider.value);
+    const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+    track.scrollLeft = (val / 1000) * maxScroll;
+    syncFromTrack();
+    requestAnimationFrame(() => { fromSlider = false; });
+  });
+
+  window.panMteTimeline = function(dir) {
+    track.scrollBy({ left: dir * 560, behavior: 'smooth' });
+  };
+
+  syncFromTrack();
+})();
 
 // ==================== Slide 14: Misunderstanding O / X Choice ====================
 function pickMisOX(choice) {
