@@ -1135,6 +1135,119 @@
     background: #000; outline: none; display: block;
   }
 
+  /* === Slide 14: Misunderstanding (Left O + Center Image & Question + Right X) === */
+  .mis-stage {
+    display: grid; grid-template-columns: 200px 1fr 200px; gap: 28px;
+    align-items: center; flex: 1; min-height: 0;
+  }
+  .mis-ox-btn {
+    width: 186px; height: 186px; border-radius: 50%;
+    border: 8px solid var(--ox-c); background: rgba(255,255,255,.95);
+    color: var(--ox-c); font-size: 112px; font-weight: 900; line-height: 1;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 16px 38px rgba(34,23,32,.14);
+    transition: transform .2s cubic-bezier(.2,.8,.2,1), background .2s ease, color .2s ease, box-shadow .2s ease;
+    margin: 0 auto; user-select: none; font-family: inherit;
+  }
+  .mis-ox-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 20px 44px rgba(34,23,32,.20);
+  }
+  .mis-ox-btn.picked {
+    background: var(--ox-c); color: #fff; transform: scale(1.10);
+    box-shadow: 0 0 0 14px color-mix(in srgb, var(--ox-c) 22%, transparent), 0 22px 48px rgba(34,23,32,.24);
+  }
+  .mis-img-box {
+    position: relative; width: 100%; height: 100%; max-height: 700px;
+    background: #FFFDF9; border: 4px solid var(--line-strong);
+    border-radius: 26px; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 18px 46px rgba(34,23,32,.12);
+  }
+  .mis-img-box img {
+    width: 100%; height: 100%; object-fit: contain; display: block;
+  }
+  .mis-center-q {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: 88%; text-align: center;
+    background: rgba(255, 255, 255, .90); backdrop-filter: blur(8px);
+    border: 5px solid var(--ink); border-radius: 24px;
+    padding: 26px 34px;
+    font-size: 56px; font-weight: 900; line-height: 1.24; color: var(--ink);
+    box-shadow: 0 18px 44px rgba(20, 15, 45, .24);
+    pointer-events: none;
+  }
+  .mis-fb-bar {
+    min-height: 80px; padding: 14px 28px; border-radius: 18px;
+    background: rgba(34,23,32,.05); border: 2.5px solid var(--line);
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    font-size: 32px; font-weight: 900; color: var(--ink-2);
+    transition: all .22s ease; flex: none;
+  }
+  .mis-fb-bar.is-o { background: #FEF3C7; border-color: #D48A00; color: #92400E; }
+  .mis-fb-bar.is-x { background: #DCFCE7; border-color: #307351; color: #166534; }
+
+  /* === Slide 15: Book Feature — 人類這個不良品 (Cover Left + Vertical Chinese Right) === */
+  .book-layout {
+    display: grid; grid-template-columns: 0.40fr 0.60fr; gap: 42px;
+    align-items: stretch; flex: 1; min-height: 0;
+  }
+  .book-cover-col {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 16px; min-height: 0;
+  }
+  .book-cover-frame {
+    flex: 1; min-height: 0; width: 100%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .book-cover-frame img {
+    max-height: 700px; max-width: 100%; object-fit: contain;
+    border-radius: 14px;
+    box-shadow: 0 22px 54px rgba(20, 15, 45, .24), 0 4px 12px rgba(20, 15, 45, .12);
+    border: 2px solid rgba(34, 23, 32, .12);
+  }
+  .book-cover-cap {
+    font-size: 24px; font-weight: 800; color: var(--ink-2); text-align: center;
+  }
+  .book-vertical-card {
+    background: linear-gradient(180deg, rgba(255,253,247,.97), rgba(254,249,238,.95));
+    border: 3px solid var(--line-strong); border-right: 11px solid var(--forest);
+    border-radius: 24px; padding: 34px 44px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 16px 42px rgba(34, 23, 32, .10);
+    overflow: hidden;
+  }
+  .book-vertical-stage {
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    height: 100%;
+    display: flex; flex-direction: column; justify-content: center;
+    gap: 22px;
+    font-family: 'Noto Sans TC', 'Microsoft JhengHei', serif;
+    font-size: 32px; font-weight: 500; line-height: 1.5; letter-spacing: .07em;
+    color: var(--ink);
+  }
+  .bv-ch {
+    font-size: 35px; font-weight: 900; color: var(--forest);
+    padding-left: 8px; border-left: 4px solid rgba(48, 115, 81, .35);
+  }
+  .bv-ch.ch6 {
+    color: var(--coral); border-left-color: rgba(224, 36, 72, .35);
+  }
+  .bv-line {
+    font-size: 31px; font-weight: 500; color: var(--ink);
+  }
+  .bv-dots {
+    font-size: 28px; font-weight: 700; color: var(--ink-3);
+    letter-spacing: .24em; text-align: center;
+  }
+  .bv-em {
+    font-size: 34px; font-weight: 900; color: var(--coral);
+    background: rgba(224, 36, 72, .10);
+    border: 2.5px solid rgba(224, 36, 72, .38);
+    border-radius: 14px; padding: 14px 10px;
+  }
+
 </style>
 </head>
 <body>
@@ -1172,7 +1285,7 @@
   <section class="slide" data-title="02｜Part 1: Pokémon Evolution vs. Biological Evolution">
     <div class="s-head">
       <h2 class="s-title">Is Pokémon "Evolution" True Evolution? <span class="s-title-zh">(演化)</span></h2>
-      <div class="s-num">02 / 17</div>
+      <div class="s-num">02 / 19</div>
     </div>
     <div class="s-body" style="justify-content:space-between;gap:24px;">
       <!-- Big Caterpie -> Rayquaza Visual -->
@@ -1215,7 +1328,7 @@
   <section class="slide" data-title="03｜🎬 Part 2: Lamarck's Use and Disuse Animation">
     <div class="s-head">
       <h2 class="s-title">Lamarck's Theory: Use and Disuse <span class="s-title-zh">(用進廢退說)</span></h2>
-      <div class="s-num">03 / 17</div>
+      <div class="s-num">03 / 19</div>
     </div>
     <div class="s-body">
       <div class="anim-stage">
@@ -1286,7 +1399,7 @@
     <div class="s-head has-finding">
       <div class="s-finding-row">
         <div class="s-finding-title"><span class="s-finding-pill" style="background:var(--coral);box-shadow:0 6px 16px rgba(224,36,72,.26);">Counterevidence</span></div>
-        <div class="s-num">04 / 17</div>
+        <div class="s-num">04 / 19</div>
       </div>
       <h2 class="s-title">Weismann's Mouse Tail Experiment <span class="s-title-zh">(魏斯曼斷尾實驗)</span></h2>
     </div>
@@ -1341,7 +1454,7 @@
   <section class="slide" data-title="05｜Part 4a: Darwin & HMS Beagle Route (1831–1836)">
     <div class="s-head">
       <h2 class="s-title">Darwin's Voyage: HMS Beagle (1831–1836) <span class="s-title-zh">(達爾文航線)</span></h2>
-      <div class="s-num">05 / 17</div>
+      <div class="s-num">05 / 19</div>
     </div>
     <div class="s-body" style="justify-content:space-between;gap:20px;">
       <div style="display:grid;grid-template-columns:0.32fr 0.68fr;gap:36px;align-items:center;">
@@ -1370,7 +1483,7 @@
     <div class="s-head has-finding">
       <div class="s-finding-row">
         <div class="s-finding-title"><span class="s-finding-pill">Finding</span></div>
-        <div class="s-num">06 / 17</div>
+        <div class="s-num">06 / 19</div>
       </div>
       <h2 class="s-title">Galapagos Finches <span class="s-title-zh">(達爾文雀／鷽鳥輻射演化)</span></h2>
     </div>
@@ -1410,7 +1523,7 @@
     <div class="s-head has-finding">
       <div class="s-finding-row">
         <div class="s-finding-title"><span class="s-finding-pill">Finding</span></div>
-        <div class="s-num">07 / 17</div>
+        <div class="s-num">07 / 19</div>
       </div>
       <h2 class="s-title">Galapagos Giant Tortoises: Neck & Shell <span class="s-title-zh">(加拉巴哥象龜)</span></h2>
     </div>
@@ -1441,7 +1554,7 @@
     <div class="s-head has-finding">
       <div class="s-finding-row">
         <div class="s-finding-title"><span class="s-finding-pill">Finding</span></div>
-        <div class="s-num">08 / 17</div>
+        <div class="s-num">08 / 19</div>
       </div>
       <h2 class="s-title">South American Fossils: Living vs. Extinct <span class="s-title-zh">(雕齒獸與犰狳)</span></h2>
     </div>
@@ -1482,7 +1595,7 @@
     <div class="s-head has-finding">
       <div class="s-finding-row">
         <div class="s-finding-title"><span class="s-finding-pill">Finding</span></div>
-        <div class="s-num">09 / 17</div>
+        <div class="s-num">09 / 19</div>
       </div>
       <h2 class="s-title">Artificial Selection in Pigeons <span class="s-title-zh">(人擇鴿子驗證天擇)</span></h2>
     </div>
@@ -1499,7 +1612,7 @@
   <section class="slide" data-title="10｜🪑 Part 5b: Malthus's Population Theory (Musical Chairs)">
     <div class="s-head">
       <h2 class="s-title">Malthus's Population Theory <span class="s-title-zh">(馬爾薩斯的《人口論》)</span></h2>
-      <div class="s-num">10 / 17</div>
+      <div class="s-num">10 / 19</div>
     </div>
     <div class="s-body">
       <div class="split-img" style="grid-template-columns:1.05fr 0.95fr;gap:44px;">
@@ -1531,7 +1644,7 @@
   <section class="slide" id="slide-ns" data-title="11｜🎬 Part 6: Natural Selection Process (天擇說發生流程)">
     <div class="s-head">
       <h2 class="s-title" style="font-size:80px;">Natural Selection Process <span class="s-title-zh" style="font-size:44px;">(天擇說發生流程)</span></h2>
-      <div class="s-num">11 / 17</div>
+      <div class="s-num">11 / 19</div>
     </div>
 
     <div class="s-body" style="justify-content:space-between;gap:12px;">
@@ -1698,7 +1811,7 @@
   <section class="slide" data-title="12｜🦒 Part 6b: Descent with modification (演化：後代和祖先之間特徵的改變過程)">
     <div class="s-head">
       <h2 class="s-title" style="font-size:90px;">Descent with modification <span class="s-title-zh" style="font-size:46px;">(演化的定義)</span></h2>
-      <div class="s-num">12 / 17</div>
+      <div class="s-num">12 / 19</div>
     </div>
     <div class="s-body" style="justify-content:space-between;gap:20px;">
       <!-- Main Definition Banner -->
@@ -1730,7 +1843,7 @@
   <section class="slide" data-title="13｜✅ Part 6b: Concept Check — 這是哪一派的說法？">
     <div class="s-head">
       <h2 class="s-title">這是哪一派的說法？ <span class="s-title-zh">(Concept Check)</span></h2>
-      <div class="s-num">13 / 17</div>
+      <div class="s-num">13 / 19</div>
     </div>
     <div class="s-body" style="justify-content:space-between;gap:16px;">
       <div class="quiz-stage-layout" id="theory-quiz">
@@ -1773,12 +1886,73 @@
     </div>
   </section>
 
+  <!-- ==================== 14. MISUNDERSTANDING (MARCH OF PROGRESS O/X) ==================== -->
+  <section class="slide" id="slide-misunderstanding" data-title="14｜❓ Misunderstanding (演化的常見迷思)">
+    <div class="s-head">
+      <h2 class="s-title">Misunderstanding <span class="s-title-zh">(演化的常見迷思)</span></h2>
+      <div class="s-num">14 / 19</div>
+    </div>
+    <div class="s-body" style="justify-content:space-between;gap:20px;">
+      <div class="mis-stage">
+        <!-- Left: Circle (O) -->
+        <button type="button" id="mis-btn-o" class="mis-ox-btn" style="--ox-c:#16A34A;" onclick="pickMisOX('o')" aria-label="圈 (True)">◯</button>
+
+        <!-- Center: March of Progress Illustration + Central Question Overlay -->
+        <div class="mis-img-box">
+          <img src="media/misunderstanding_march.jpg" alt="Linear Monkey-to-Human Evolution Misconception">
+          <div class="mis-center-q">『把猴子養得夠久，就可以養出人？』</div>
+        </div>
+
+        <!-- Right: Cross (X) -->
+        <button type="button" id="mis-btn-x" class="mis-ox-btn" style="--ox-c:#E02448;" onclick="pickMisOX('x')" aria-label="叉 (False)">✕</button>
+      </div>
+
+      <div id="mis-fb" class="mis-fb-bar">
+        你覺得這句話是 ◯ 還是 ✕？點擊左右符號揭曉答案！
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 15. BOOK FEATURE: 人類這個不良品 ==================== -->
+  <section class="slide" id="slide-human-errors" data-title="15｜📖 人類這個不良品 (Human Errors)">
+    <div class="s-head">
+      <h2 class="s-title">人類這個不良品 <span class="s-title-zh">(Human Errors)</span></h2>
+      <div class="s-num">15 / 19</div>
+    </div>
+    <div class="s-body">
+      <div class="book-layout">
+        <!-- Left: Book Cover -->
+        <div class="book-cover-col">
+          <div class="book-cover-frame">
+            <img src="media/human_errors_cover.png" alt="人類這個不良品 書籍封面">
+          </div>
+          <div class="book-cover-cap">納森．蘭特 (Nathan H. Lents) 著 · 天下文化</div>
+        </div>
+
+        <!-- Right: Vertical Chinese Book Excerpt -->
+        <div class="book-vertical-card">
+          <div class="book-vertical-stage">
+            <div class="bv-ch">引言　看吧，大自然也會凸槌</div>
+            <div class="bv-line">人體缺點就像是人類演化史的明燈，</div>
+            <div class="bv-line">不只照亮過去，</div>
+            <div class="bv-line">也照亮了現在和未來。</div>
+            <div class="bv-dots">………</div>
+            <div class="bv-ch ch6">第六章　愚蠢的人哪</div>
+            <div class="bv-line">為什麼人類那麼愛「自行腦補」？</div>
+            <div class="bv-line">為什麼我們的想法、行為和記憶經常出錯？</div>
+            <div class="bv-em"><strong>為什麼演化作用讓青少年做蠢事？</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ==================== 10. PART 7: ALFRED RUSSEL WALLACE ==================== -->
   <!-- ==================== 15. PART 6c: WHAT IS MODIFICATION? (IG REEL + GAME QR) ==================== -->
-  <section class="slide" data-title="14｜🎬 Part 6c: Descent with modification (何謂修飾／改變 &amp; Game)">
+  <section class="slide" data-title="16｜🎬 Part 6c: Descent with modification (何謂修飾／改變 &amp; Game)">
     <div class="s-head">
       <h2 class="s-title" style="font-size:90px;">Descent with modification <span class="s-title-zh" style="font-size:46px;">(何謂修飾／改變)</span></h2>
-      <div class="s-num">14 / 17</div>
+      <div class="s-num">16 / 19</div>
     </div>
     <div class="s-body" style="position:relative;">
       <div class="mod-layout">
@@ -1836,14 +2010,14 @@
 
 
   <!-- ==================== 16. TEST: GMO / BREEDING / AI (BLUR-MASK QUIZ) ==================== -->
-  <section class="slide" id="slide-test-gmo" data-title="15｜🧪 Test: GMO / Breeding (育種) / AI">
+  <section class="slide" id="slide-test-gmo" data-title="17｜🧪 Test: GMO / Breeding (育種) / AI">
     <div class="s-head">
       <div style="display:flex;align-items:baseline;gap:20px;">
         <h2 class="s-title" style="font-size:96px;">Test <span class="s-title-zh" style="font-size:46px;">(GMO · Breeding 育種 · AI)</span></h2>
       </div>
       <div style="display:flex;align-items:center;gap:18px;">
         <button type="button" class="btn primary" style="font-size:26px;padding:10px 24px;" onclick="toggleAllBlurInSlide(this)">👁️ Reveal / Hide All</button>
-        <div class="s-num">15 / 17</div>
+        <div class="s-num">17 / 19</div>
       </div>
     </div>
 
@@ -1911,10 +2085,10 @@
     </div>
   </section>
 
-  <section class="slide" data-title="16｜📜 History of Evolutionary Thought (演化科學史時間軸)">
+  <section class="slide" data-title="18｜📜 History of Evolutionary Thought (演化科學史時間軸)">
     <div class="s-head">
       <h2 class="s-title" style="font-size:80px;">History of Evolutionary Thought <span class="s-title-zh" style="font-size:44px;">(生物演化科學史：19世紀前→20世紀)</span></h2>
-      <div class="s-num">16 / 17</div>
+      <div class="s-num">18 / 19</div>
     </div>
 
     <div class="s-body" style="justify-content:space-between;">
@@ -2359,10 +2533,10 @@
   </section>
 
   <!-- ==================== 17. DARWIN AWARDS ==================== -->
-  <section class="slide" id="slide-darwin-awards" data-title="17｜🏆 Darwin Awards (達爾文獎)">
+  <section class="slide" id="slide-darwin-awards" data-title="19｜🏆 Darwin Awards (達爾文獎)">
     <div class="s-head">
       <h2 class="s-title">Darwin Awards <span class="s-title-zh">(達爾文獎)</span></h2>
-      <div class="s-num">17 / 17</div>
+      <div class="s-num">19 / 19</div>
     </div>
     <div class="s-body">
       <div class="da-grid">
@@ -2478,14 +2652,14 @@
     <button onclick="go(9)" style="border-color:#fb923c;color:#fdba74;">🪑 Malthus</button>
     <button onclick="go(10)" style="border-color:#4ADE80;color:#86EFAC;">🎬 Selection</button>
     <button onclick="go(12)" style="border-color:#60A5FA;color:#93C5FD;">✅ Quiz</button>
-    <button onclick="go(15)" style="border-color:#34D399;color:#6EE7B7;">🗺️ Timeline</button>
-    <button onclick="go(16)" style="border-color:#FBBF24;color:#FDE68A;">🏆 Awards</button>
+    <button onclick="go(17)" style="border-color:#34D399;color:#6EE7B7;">🗺️ Timeline</button>
+    <button onclick="go(18)" style="border-color:#FBBF24;color:#FDE68A;">🏆 Awards</button>
     <button onclick="openVocabModal('Natural selection', false)" style="border-color:#93C5FD;color:#BFDBFE;">🔊 Vocab</button>
     <button onclick="toggleOverview()">Grid (O)</button>
     <button onclick="toggleFS()">Full (F)</button>
   </div>
   <div class="nav-handle" onclick="document.getElementById('nav-dock').classList.toggle('pinned')">
-    <span>☰</span><span id="nav-idx">1 / 17</span>
+    <span>☰</span><span id="nav-idx">1 / 19</span>
   </div>
 </div>
 
@@ -3295,6 +3469,23 @@ go(hm ? parseInt(hm[1], 10) - 1 : 0);
   syncFromTrack();
 })();
 
+
+// ==================== Slide 14: Misunderstanding O / X Choice ====================
+function pickMisOX(choice) {
+  const btnO = document.getElementById('mis-btn-o');
+  const btnX = document.getElementById('mis-btn-x');
+  const fb = document.getElementById('mis-fb');
+  if (!btnO || !btnX || !fb) return;
+  btnO.classList.toggle('picked', choice === 'o');
+  btnX.classList.toggle('picked', choice === 'x');
+  if (choice === 'o') {
+    fb.className = 'mis-fb-bar is-o';
+    fb.textContent = '🤔 等等！演化不是單一線性「升級」，現生猴子再怎麼養也不會變成人類喔！';
+  } else {
+    fb.className = 'mis-fb-bar is-x';
+    fb.textContent = '✓ 答對了（✕）！人類與現生猴子是擁有「共同祖先」的不同演化分支，並非誰由誰變來！';
+  }
+}
 
 // ==================== Slide 06: Local Backup Subtitled Video Modal ====================
 function openFinchBackupVideo() {
