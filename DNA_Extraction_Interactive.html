@@ -270,8 +270,8 @@
       color: var(--ink);
     }
 
-    .step-btn[data-step="2"][aria-selected="true"] .step-num { background: var(--water); border-color: var(--water); }
-    .step-btn[data-step="3"][aria-selected="true"] .step-num { background: var(--soap); border-color: var(--soap); }
+    .step-btn[data-step="2"][aria-selected="true"] .step-num { background: var(--soap); border-color: var(--soap); }
+    .step-btn[data-step="3"][aria-selected="true"] .step-num { background: var(--water); border-color: var(--water); }
     .step-btn[data-step="4"][aria-selected="true"] .step-num { background: var(--ethanol); border-color: var(--ethanol); }
 
     .step-label {
@@ -359,6 +359,75 @@
       border-radius: 50%;
       display: inline-block;
       border: 3px solid var(--ink);
+    }
+
+    .stage-top-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .hint-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      border-radius: var(--radius-pill);
+      background: #fef3c7;
+      border: 2.5px solid var(--ink);
+      font-size: clamp(0.95rem, 1.3vw, 1.2rem);
+      font-weight: 800;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .group-badge {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: #ffffff;
+      border: 2.5px solid var(--ink);
+      font-size: clamp(0.95rem, 1.25vw, 1.18rem);
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .vs-badge {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      border: 3px solid var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .skip-badge {
+      position: absolute;
+      right: 18px;
+      bottom: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      background: #ffffff;
+      border: 3px solid var(--ink);
+      font-size: clamp(1rem, 1.35vw, 1.25rem);
+      font-weight: 800;
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
     }
 
     .replay-btn {
@@ -654,6 +723,15 @@
       75% { transform: translate(-4px, 18px) rotate(-6deg); }
     }
 
+    .anim-blade {
+      transform-origin: 170px 212px;
+      animation: bladeSpin 1.1s linear infinite;
+    }
+    @keyframes bladeSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
     .anim-kiwi-drop {
       animation: kiwiBob 2.2s ease-in-out infinite;
     }
@@ -786,47 +864,51 @@
       <nav class="sidebar" role="tablist" aria-orientation="vertical" aria-label="DNA Extraction">
         <button class="step-btn" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true" data-step="1" tabindex="0">
           <span class="step-num">1</span>
-          <span class="step-label">Grinding<span class="step-zh">磨碎</span></span>
+          <span class="step-label">Sample<span class="step-zh">備料取樣</span></span>
         </button>
         <button class="step-btn" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" data-step="2" tabindex="-1">
           <span class="step-num">2</span>
-          <span class="step-label">Filtration<span class="step-zh">過濾</span></span>
+          <span class="step-label">Lysis<span class="step-zh">裂解反應</span></span>
         </button>
         <button class="step-btn" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" data-step="3" tabindex="-1">
           <span class="step-num">3</span>
-          <span class="step-label">Lysis<span class="step-zh">裂解</span></span>
+          <span class="step-label">Filtration<span class="step-zh">過濾殘渣</span></span>
         </button>
         <button class="step-btn" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" data-step="4" tabindex="-1">
           <span class="step-num">4</span>
-          <span class="step-label">Precipitate<span class="step-zh">析出</span></span>
+          <span class="step-label">Precipitate<span class="step-zh">析出分層</span></span>
         </button>
       </nav>
 
       <!-- Right Interactive Stage -->
       <section class="stage">
 
-        <!-- ==================== STEP 1: GRINDING ==================== -->
+        <!-- ==================== STEP 1: SAMPLE (PLANT VS HUMAN, 40 mL) ==================== -->
         <div class="panel active" id="panel-1" role="tabpanel" aria-labelledby="tab-1">
           <div class="stage-top">
             <h2 class="step-subtitle">
               <span class="subtitle-dot" style="background: var(--kiwi);"></span>
-              1. Grinding <span class="zh-sub">磨碎</span>
+              1. Sample <span class="zh-sub">備料取樣（講義步驟 1）</span>
             </h2>
-            <button class="replay-btn" type="button" aria-label="Replay" data-replay="panel-1">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
-                <path d="M3 3v5h5"/>
-              </svg>
-            </button>
+            <div class="stage-top-right">
+              <span class="hint-pill">植物組 100 mL｜人類組 40 mL</span>
+              <button class="replay-btn" type="button" aria-label="Replay" data-replay="panel-1">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+                  <path d="M3 3v5h5"/>
+                </svg>
+              </button>
+            </div>
           </div>
 
           <div class="visual-area">
             <div class="flow-two">
-              <!-- Scene 1A: Kiwi in Mortar & Pestle -->
-              <div class="scene-card">
+              <!-- Scene 1A: Plant Group — Mortar & Pestle -> 40 mL Fruit Juice -->
+              <div class="scene-card" style="padding-bottom: 62px;">
                 <div class="reagent-pill">
                   <span class="swatch" style="background: var(--kiwi);"></span>
-                  <span>Kiwi</span>
+                  <span class="unit">100 mL</span>
+                  <span>Fruit Juice 果汁</span>
                 </div>
                 <svg class="scene-svg" viewBox="0 0 340 320" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <!-- Kiwi slice dropping -->
@@ -847,7 +929,7 @@
                     <path d="M236 62C246 68 248 82 240 94L194 176C188 186 172 190 162 182C152 174 154 158 164 148L216 70C222 60 228 58 236 62Z" fill="#CBD5E1" stroke="#1E293B" stroke-width="4" stroke-linejoin="round"/>
                   </g>
 
-                  <!-- Crushed Kiwi Pulp inside mortar -->
+                  <!-- Crushed Fruit Pulp inside mortar -->
                   <path d="M84 186C110 172 135 190 170 178C205 166 232 184 256 186L242 222H98L84 186Z" fill="#84CC16" stroke="#1E293B" stroke-width="4" stroke-linejoin="round"/>
 
                   <!-- Mortar Bowl (single-color fill) -->
@@ -856,151 +938,103 @@
                   <rect x="54" y="168" width="232" height="18" rx="9" fill="#E2E8F0" stroke="#1E293B" stroke-width="4.5"/>
                   <!-- Mortar Base -->
                   <path d="M122 272H218L228 292H112L122 272Z" fill="#CBD5E1" stroke="#1E293B" stroke-width="4.5" stroke-linejoin="round"/>
+                  <!-- 100 mL label on mortar bowl -->
+                  <text x="170" y="242" text-anchor="middle" font-size="26" font-weight="900" fill="#1E293B">100 mL</text>
                 </svg>
+                <div class="group-badge">
+                  <span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--kiwi);border:2px solid var(--ink);"></span>
+                  <span>植物組 · 研缽磨碎</span>
+                </div>
               </div>
 
-              <!-- Arrow -->
+              <!-- Center Divider: Plant vs. Human -->
               <div class="flow-arrow" aria-hidden="true">
-                <svg viewBox="0 0 72 48" fill="none">
-                  <path d="M6 24H58M58 24L42 10M58 24L42 38" stroke="#1E293B" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
+                <div class="vs-badge">VS</div>
               </div>
 
-              <!-- Scene 1B: Add 100 mL Distilled Water -->
-              <div class="scene-card">
+              <!-- Scene 1B: Human Group — 40 mL Drinking Water, Swish 5 min -->
+              <div class="scene-card" style="padding-bottom: 62px;">
                 <div class="reagent-pill">
                   <span class="swatch" style="background: var(--water);"></span>
-                  <span class="unit">100 mL</span>
-                  <span>dH₂O</span>
+                  <span class="unit">40 mL</span>
+                  <span>Water 飲用水</span>
                 </div>
                 <svg class="scene-svg" viewBox="0 0 340 320" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <!-- Tilted Graduated Cylinder -->
-                  <g transform="translate(215 78) rotate(-52)">
-                    <!-- Water inside cylinder -->
-                    <rect x="-24" y="-12" width="48" height="72" rx="4" fill="#38BDF8"/>
-                    <!-- Cylinder glass outline -->
-                    <path d="M-26 -58V58C-26 62 -22 64 -18 64H18C22 64 26 62 26 58V-58" stroke="#1E293B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-                    <!-- Spout -->
-                    <path d="M-32 -58H30" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
-                    <!-- Graduation ticks -->
-                    <line x1="8" y1="-34" x2="24" y2="-34" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
-                    <line x1="12" y1="-14" x2="24" y2="-14" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
-                    <line x1="8" y1="6" x2="24" y2="6" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
-                    <line x1="12" y1="26" x2="24" y2="26" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
-                    <line x1="8" y1="46" x2="24" y2="46" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+                  <!-- Tilted Water Cup pouring 40 mL drinking water -->
+                  <g transform="translate(220 76) rotate(-46)">
+                    <path d="M-24 -28H24L18 42C18 46 14 50 10 50H-10C-14 50 -18 46 -18 42L-24 -28Z" fill="#38BDF8" stroke="#1E293B" stroke-width="4" stroke-linejoin="round"/>
+                    <path d="M-28 -28H28" stroke="#1E293B" stroke-width="4.5" stroke-linecap="round"/>
                   </g>
 
                   <!-- Pouring Water Stream -->
-                  <path d="M168 62C150 96 150 132 150 184" stroke="#38BDF8" stroke-width="10" stroke-linecap="round"/>
-                  <path class="anim-stream" d="M168 62C150 96 150 132 150 184" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+                  <path d="M174 68C160 98 160 132 160 184" stroke="#38BDF8" stroke-width="10" stroke-linecap="round"/>
+                  <path class="anim-stream" d="M174 68C160 98 160 132 160 184" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
 
-                  <!-- Water + Kiwi mixture inside mortar -->
-                  <path d="M74 182H246L234 218H86L74 182Z" fill="#84CC16" stroke="#1E293B" stroke-width="3.5"/>
-                  <path d="M90 176C116 168 140 184 168 176C196 168 216 182 234 176" stroke="#38BDF8" stroke-width="6" stroke-linecap="round"/>
+                  <!-- Cheek Cell Suspension inside Collection Cup/Beaker -->
+                  <path d="M96 184H224V264C224 274 216 282 206 282H114C104 282 96 274 96 264V184Z" fill="#BAE6FD"/>
+                  <line x1="96" y1="184" x2="224" y2="184" stroke="#1E293B" stroke-width="3.5"/>
 
-                  <!-- Mortar Bowl -->
-                  <path d="M56 182H264C264 238 224 276 160 276C96 276 56 238 56 182Z" fill="#E2E8F0" stroke="#1E293B" stroke-width="4.5" stroke-linejoin="round"/>
-                  <rect x="46" y="170" width="228" height="18" rx="9" fill="#E2E8F0" stroke="#1E293B" stroke-width="4.5"/>
-                  <path d="M112 272H208L218 292H102L112 272Z" fill="#CBD5E1" stroke="#1E293B" stroke-width="4.5" stroke-linejoin="round"/>
+                  <!-- Tiny cheek cell dots floating in mouthwash -->
+                  <circle cx="116" cy="206" r="5" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.2"/>
+                  <circle cx="196" cy="204" r="5" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.2"/>
+                  <circle cx="122" cy="266" r="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.2"/>
+                  <circle cx="190" cy="264" r="4.5" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.2"/>
+
+                  <!-- Beaker Glass Outline -->
+                  <path d="M84 134L96 146V264C96 274 104 282 114 282H206C216 282 224 274 224 264V134H84Z" stroke="#1E293B" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <!-- Ticks -->
+                  <line x1="198" y1="170" x2="222" y2="170" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+                  <line x1="204" y1="206" x2="222" y2="206" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+                  <line x1="198" y1="242" x2="222" y2="242" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+                  <text x="156" y="246" text-anchor="middle" font-size="24" font-weight="900" fill="#1E293B">40 mL</text>
                 </svg>
+
+                <div class="group-badge">
+                  <span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--water);border:2px solid var(--ink);"></span>
+                  <span>人類組 · 漱口收集細胞</span>
+                </div>
+
+                <div class="clock-badge">
+                  <svg viewBox="0 0 32 32" fill="none">
+                    <circle cx="16" cy="16" r="13" fill="#E0F2FE" stroke="#1E293B" stroke-width="2.8"/>
+                    <line x1="16" y1="16" x2="16" y2="9" stroke="#1E293B" stroke-width="2.8" stroke-linecap="round"/>
+                    <line class="anim-clock-hand" x1="16" y1="16" x2="22" y2="16" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+                    <circle cx="16" cy="16" r="2" fill="#1E293B"/>
+                  </svg>
+                  <span>5 min</span>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- ==================== STEP 2: FILTRATION ==================== -->
+        <!-- ==================== STEP 2: LYSIS (STEPS 2-4 IN HANDOUT) ==================== -->
         <div class="panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2">
           <div class="stage-top">
             <h2 class="step-subtitle">
-              <span class="subtitle-dot" style="background: var(--water);"></span>
-              2. Filtration <span class="zh-sub">過濾</span>
-            </h2>
-            <button class="replay-btn" type="button" aria-label="Replay" data-replay="panel-2">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
-                <path d="M3 3v5h5"/>
-              </svg>
-            </button>
-          </div>
-
-          <div class="visual-area">
-            <div class="hero-card">
-              <svg viewBox="0 0 640 460" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <!-- Tilted Mortar pouring juice -->
-                <g transform="translate(215 74) rotate(36)">
-                  <path d="M-64 0H64C64 38 38 62 0 62C-38 62 -64 38 -64 0Z" fill="#E2E8F0" stroke="#1E293B" stroke-width="4.5" stroke-linejoin="round"/>
-                  <rect x="-70" y="-10" width="140" height="14" rx="7" fill="#E2E8F0" stroke="#1E293B" stroke-width="4.5"/>
-                  <path d="M-44 -10H48C48 10 24 20 0 20C-24 20 -44 10 -44 -10Z" fill="#84CC16"/>
-                </g>
-
-                <!-- Pouring green juice stream -->
-                <path d="M272 108C296 128 312 152 316 190" stroke="#84CC16" stroke-width="14" stroke-linecap="round"/>
-                <path class="anim-stream" d="M272 108C296 128 312 152 316 190" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
-
-                <!-- Funnel -->
-                <path d="M222 184H418L340 278V316H300V278L222 184Z" fill="#F1F5F9" stroke="#1E293B" stroke-width="4.5" stroke-linejoin="round"/>
-
-                <!-- Gauze cloth draped over funnel (single-color fill + mesh lines) -->
-                <path d="M198 192C206 176 226 174 242 180L320 244L398 180C414 174 434 176 442 192L428 212C412 200 400 202 388 214L320 264L252 214C240 202 228 200 212 212L198 192Z" fill="#FEF3C7" stroke="#1E293B" stroke-width="4" stroke-linejoin="round"/>
-                <!-- Gauze mesh crosshatch inside funnel -->
-                <path d="M256 194L320 244L384 194" stroke="#1E293B" stroke-width="2.5" stroke-dasharray="6 6"/>
-                <path d="M282 188L320 218L358 188" stroke="#1E293B" stroke-width="2.5" stroke-dasharray="6 6"/>
-                <!-- Pulp retained on gauze -->
-                <ellipse cx="320" cy="196" rx="34" ry="12" fill="#84CC16" stroke="#1E293B" stroke-width="3.5"/>
-                <circle cx="308" cy="196" r="2.5" fill="#1E293B"/>
-                <circle cx="324" cy="192" r="2.5" fill="#1E293B"/>
-                <circle cx="334" cy="199" r="2.5" fill="#1E293B"/>
-
-                <!-- Dripping green filtrate drops -->
-                <g class="anim-drip-1">
-                  <path d="M320 318C320 318 330 332 330 339C330 344.5 325.5 349 320 349C314.5 349 310 344.5 310 339C310 332 320 318 320 318Z" fill="#84CC16" stroke="#1E293B" stroke-width="3.2"/>
-                </g>
-                <g class="anim-drip-2">
-                  <path d="M320 318C320 318 330 332 330 339C330 344.5 325.5 349 320 349C314.5 349 310 344.5 310 339C310 332 320 318 320 318Z" fill="#84CC16" stroke="#1E293B" stroke-width="3.2"/>
-                </g>
-
-                <!-- 250 mL Beaker -->
-                <!-- Green Filtrate inside beaker -->
-                <path d="M238 378H402V420C402 428 396 434 388 434H252C244 434 238 428 238 420V378Z" fill="#84CC16"/>
-                <line x1="238" y1="378" x2="402" y2="378" stroke="#1E293B" stroke-width="3.5"/>
-                <!-- Beaker glass outline -->
-                <path d="M222 288L236 300V420C236 430 244 438 254 438H386C396 438 404 430 404 420V288H222Z" stroke="#1E293B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-                <!-- Beaker ticks -->
-                <line x1="372" y1="322" x2="402" y2="322" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>
-                <line x1="382" y1="352" x2="402" y2="352" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>
-                <line x1="372" y1="382" x2="402" y2="382" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>
-                <line x1="382" y1="412" x2="402" y2="412" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>
-
-                <!-- 250 mL marking directly on the beaker -->
-                <text x="304" y="416" text-anchor="middle" font-size="26" font-weight="900" fill="#1E293B">250 mL</text>
-              </svg>
-            </div>
-          </div>
-        </div>
-
-        <!-- ==================== STEP 3: LYSIS ==================== -->
-        <div class="panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3">
-          <div class="stage-top">
-            <h2 class="step-subtitle">
               <span class="subtitle-dot" style="background: var(--soap);"></span>
-              3. Lysis <span class="zh-sub">裂解</span>
+              2. Lysis <span class="zh-sub">裂解反應（講義步驟 2～4）</span>
             </h2>
-            <button class="replay-btn" type="button" aria-label="Replay" data-replay="panel-3">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
-                <path d="M3 3v5h5"/>
-              </svg>
-            </button>
+            <div class="stage-top-right">
+              <span class="hint-pill">植物 100 mL／人類 40 mL｜輕柔攪拌不可起泡！</span>
+              <button class="replay-btn" type="button" aria-label="Replay" data-replay="panel-2">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+                  <path d="M3 3v5h5"/>
+                </svg>
+              </button>
+            </div>
           </div>
 
           <div class="visual-area">
             <div class="flow-three">
-              <!-- Card 3A: 5 mL Dish Soap + Stir + 5 min -->
+              <!-- Card 2A: 2.5 mL Dish Soap (Human 1 mL) + Gentle Stir 5 min -->
               <div class="lysis-card" data-lysis="1">
                 <div class="reagent-pill">
                   <span class="swatch" style="background: var(--soap);"></span>
-                  <span class="unit">5 mL</span>
-                  <span>Dish Soap</span>
+                  <span class="unit">2.5 mL</span>
+                  <span>洗碗精</span>
+                  <span style="font-size:0.84em;color:var(--ink-muted);">(人類 1 mL)</span>
                 </div>
 
                 <svg class="lysis-svg" viewBox="0 0 260 270" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1015,17 +1049,17 @@
                     <path d="M116 94C116 94 124 106 124 111C124 115.5 120.5 119 116 119C111.5 119 108 115.5 108 111C108 106 116 94 116 94Z" fill="#F59E0B" stroke="#1E293B" stroke-width="3"/>
                   </g>
 
-                  <!-- Stirring Rod -->
+                  <!-- Gentle Stirring Rod -->
                   <g class="anim-stir">
                     <line x1="176" y1="84" x2="136" y2="232" stroke="#94A3B8" stroke-width="8" stroke-linecap="round"/>
                     <line x1="176" y1="84" x2="136" y2="232" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
                   </g>
 
-                  <!-- Liquid in beaker -->
+                  <!-- 40 mL Liquid in beaker -->
                   <path d="M68 184H192V238C192 246 186 252 178 252H82C74 252 68 246 68 238V184Z" fill="#84CC16"/>
-                  <!-- Bubbles -->
-                  <circle class="anim-bubble-1" cx="106" cy="196" r="7" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
-                  <circle class="anim-bubble-2" cx="152" cy="202" r="5.5" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
+                  <!-- Gentle swirl (no foaming) -->
+                  <path d="M92 214C112 206 148 222 168 214" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+                  <text x="130" y="242" text-anchor="middle" font-size="18" font-weight="900" fill="#1E293B">100 mL</text>
 
                   <!-- Beaker outline -->
                   <path d="M56 142L68 152V238C68 246 74 252 82 252H178C186 252 192 246 192 238V142H56Z" stroke="#1E293B" stroke-width="4.5" stroke-linejoin="round"/>
@@ -1039,7 +1073,7 @@
                     <line class="anim-clock-hand" x1="16" y1="16" x2="22" y2="16" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
                     <circle cx="16" cy="16" r="2" fill="#1E293B"/>
                   </svg>
-                  <span>5 min</span>
+                  <span>輕攪 5 min</span>
                 </div>
               </div>
 
@@ -1050,12 +1084,13 @@
                 </svg>
               </div>
 
-              <!-- Card 3B: 5 M NaCl + 5 min -->
+              <!-- Card 2B: 5 mL 5M NaCl (Human 2 mL) + Gentle Stir 5 min -->
               <div class="lysis-card" data-lysis="2">
                 <div class="reagent-pill">
                   <span class="swatch" style="background: var(--salt);"></span>
-                  <span class="unit">5 M</span>
-                  <span>NaCl</span>
+                  <span class="unit">5 mL</span>
+                  <span>5M 食鹽水</span>
+                  <span style="font-size:0.84em;color:var(--ink-muted);">(人類 2 mL)</span>
                 </div>
 
                 <svg class="lysis-svg" viewBox="0 0 260 270" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1086,7 +1121,7 @@
                     <line class="anim-clock-hand" x1="16" y1="16" x2="22" y2="16" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
                     <circle cx="16" cy="16" r="2" fill="#1E293B"/>
                   </svg>
-                  <span>5 min</span>
+                  <span>輕攪 5 min</span>
                 </div>
               </div>
 
@@ -1097,12 +1132,12 @@
                 </svg>
               </div>
 
-              <!-- Card 3C: 1 spoon Meat Tenderizer + 5 min -->
+              <!-- Card 2C: Appropriate Amount Papain Powder + Gentle Stir 5 min -->
               <div class="lysis-card" data-lysis="3">
                 <div class="reagent-pill">
                   <span class="swatch" style="background: var(--enzyme);"></span>
-                  <span class="unit">1 spoon</span>
-                  <span>木瓜嫩精</span>
+                  <span class="unit">適量</span>
+                  <span>木瓜嫩精粉末</span>
                 </div>
 
                 <svg class="lysis-svg" viewBox="0 0 260 270" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1141,21 +1176,21 @@
                     <line class="anim-clock-hand" x1="16" y1="16" x2="22" y2="16" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
                     <circle cx="16" cy="16" r="2" fill="#1E293B"/>
                   </svg>
-                  <span>5 min</span>
+                  <span>輕攪 5 min</span>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- ==================== STEP 4: PRECIPITATE ==================== -->
-        <div class="panel" id="panel-4" role="tabpanel" aria-labelledby="tab-4">
+        <!-- ==================== STEP 3: FILTRATION (STEP 5 IN HANDOUT) ==================== -->
+        <div class="panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3">
           <div class="stage-top">
             <h2 class="step-subtitle">
-              <span class="subtitle-dot" style="background: var(--ethanol);"></span>
-              4. Precipitate <span class="zh-sub">析出</span>
+              <span class="subtitle-dot" style="background: var(--water);"></span>
+              3. Filtration <span class="zh-sub">過濾殘渣（講義步驟 5）</span>
             </h2>
-            <button class="replay-btn" type="button" aria-label="Replay" data-replay="panel-4">
+            <button class="replay-btn" type="button" aria-label="Replay" data-replay="panel-3">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
                 <path d="M3 3v5h5"/>
@@ -1164,13 +1199,96 @@
           </div>
 
           <div class="visual-area">
+            <div class="hero-card">
+              <svg viewBox="0 0 640 460" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Tilted Beaker pouring lysed plant mixture -->
+                <g transform="translate(212 76) rotate(42)">
+                  <path d="M-46 -42H46V36C46 44 40 50 32 50H-32C-40 50 -46 44 -46 36V-42Z" fill="#E2E8F0" stroke="#1E293B" stroke-width="4.5" stroke-linejoin="round"/>
+                  <path d="M-42 -8H42V34C42 40 38 46 32 46H-32C-38 46 -42 40 -42 34V-8Z" fill="#84CC16"/>
+                  <line x1="-54" y1="-42" x2="54" y2="-42" stroke="#1E293B" stroke-width="4.5" stroke-linecap="round"/>
+                </g>
+
+                <!-- Pouring green lysed mixture stream -->
+                <path d="M272 108C296 128 312 152 316 190" stroke="#84CC16" stroke-width="14" stroke-linecap="round"/>
+                <path class="anim-stream" d="M272 108C296 128 312 152 316 190" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+
+                <!-- Funnel -->
+                <path d="M222 184H418L340 278V316H300V278L222 184Z" fill="#F1F5F9" stroke="#1E293B" stroke-width="4.5" stroke-linejoin="round"/>
+
+                <!-- Gauze cloth draped over funnel (single-color fill + mesh lines) -->
+                <path d="M198 192C206 176 226 174 242 180L320 244L398 180C414 174 434 176 442 192L428 212C412 200 400 202 388 214L320 264L252 214C240 202 228 200 212 212L198 192Z" fill="#FEF3C7" stroke="#1E293B" stroke-width="4" stroke-linejoin="round"/>
+                <!-- Gauze mesh crosshatch inside funnel -->
+                <path d="M256 194L320 244L384 194" stroke="#1E293B" stroke-width="2.5" stroke-dasharray="6 6"/>
+                <path d="M282 188L320 218L358 188" stroke="#1E293B" stroke-width="2.5" stroke-dasharray="6 6"/>
+                <!-- Pulp retained on gauze -->
+                <ellipse cx="320" cy="196" rx="34" ry="12" fill="#84CC16" stroke="#1E293B" stroke-width="3.5"/>
+                <circle cx="308" cy="196" r="2.5" fill="#1E293B"/>
+                <circle cx="324" cy="192" r="2.5" fill="#1E293B"/>
+                <circle cx="334" cy="199" r="2.5" fill="#1E293B"/>
+
+                <!-- Dripping green filtrate drops -->
+                <g class="anim-drip-1">
+                  <path d="M320 318C320 318 330 332 330 339C330 344.5 325.5 349 320 349C314.5 349 310 344.5 310 339C310 332 320 318 320 318Z" fill="#84CC16" stroke="#1E293B" stroke-width="3.2"/>
+                </g>
+                <g class="anim-drip-2">
+                  <path d="M320 318C320 318 330 332 330 339C330 344.5 325.5 349 320 349C314.5 349 310 344.5 310 339C310 332 320 318 320 318Z" fill="#84CC16" stroke="#1E293B" stroke-width="3.2"/>
+                </g>
+
+                <!-- Collection Beaker -->
+                <!-- Clear Green Filtrate inside beaker -->
+                <path d="M238 378H402V420C402 428 396 434 388 434H252C244 434 238 428 238 420V378Z" fill="#84CC16"/>
+                <line x1="238" y1="378" x2="402" y2="378" stroke="#1E293B" stroke-width="3.5"/>
+                <!-- Beaker glass outline -->
+                <path d="M222 288L236 300V420C236 430 244 438 254 438H386C396 438 404 430 404 420V288H222Z" stroke="#1E293B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Beaker ticks -->
+                <line x1="372" y1="322" x2="402" y2="322" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>
+                <line x1="382" y1="352" x2="402" y2="352" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>
+                <line x1="372" y1="382" x2="402" y2="382" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>
+                <line x1="382" y1="412" x2="402" y2="412" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>
+
+                <!-- Filtrate label on beaker -->
+                <text x="304" y="416" text-anchor="middle" font-size="24" font-weight="900" fill="#1E293B">澄清濾液</text>
+              </svg>
+
+              <div class="group-badge">
+                <span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--kiwi);border:2px solid var(--ink);"></span>
+                <span>植物組 · 紗網濾除果肉殘渣</span>
+              </div>
+
+              <div class="skip-badge">
+                <span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--water);border:2px solid var(--ink);"></span>
+                <span>人類組無果肉殘渣 · 免過濾 (Skip)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== STEP 4: PRECIPITATE (STEPS 6-7 IN HANDOUT) ==================== -->
+        <div class="panel" id="panel-4" role="tabpanel" aria-labelledby="tab-4">
+          <div class="stage-top">
+            <h2 class="step-subtitle">
+              <span class="subtitle-dot" style="background: var(--ethanol);"></span>
+              4. Precipitate <span class="zh-sub">析出分層（講義步驟 6～7）</span>
+            </h2>
+            <div class="stage-top-right">
+              <span class="hint-pill">沿管壁緩慢加入｜禁 75% 酒精</span>
+              <button class="replay-btn" type="button" aria-label="Replay" data-replay="panel-4">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+                  <path d="M3 3v5h5"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="visual-area">
             <div class="flow-precipitate">
-              <!-- Scene 4A: 5 mL mixture + 2x 95% Ice-Cold Ethanol along wall -->
+              <!-- Scene 4A: 5 mL extract + 5 mL 95% Ice-Cold Ethanol along wall -->
               <div class="scene-card">
                 <div class="reagent-pill">
                   <span class="swatch" style="background: var(--ethanol);"></span>
-                  <span class="unit">2×</span>
-                  <span>95% Cold Ethanol</span>
+                  <span class="unit">5 mL</span>
+                  <span>95% 冰酒精</span>
                 </div>
 
                 <svg class="scene-svg" viewBox="0 0 360 330" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1193,10 +1311,10 @@
                     <path d="M18 -114V16" stroke="#7DD3FC" stroke-width="8" stroke-linecap="round"/>
                     <path class="anim-stream" d="M18 -114V16" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
 
-                    <!-- Top ethanol layer starting to build -->
+                    <!-- Top 5 mL ethanol layer starting to build -->
                     <rect x="-26" y="-2" width="52" height="28" fill="#7DD3FC"/>
 
-                    <!-- Bottom 5 mL green mixture -->
+                    <!-- Bottom 5 mL green extract -->
                     <path d="M-26 26H26V76C26 90 14 102 0 102C-14 102 -26 90 -26 76V26Z" fill="#84CC16"/>
                     <line x1="-26" y1="26" x2="26" y2="26" stroke="#1E293B" stroke-width="3"/>
 
@@ -1205,7 +1323,7 @@
                     <line x1="-34" y1="-110" x2="34" y2="-110" stroke="#1E293B" stroke-width="4.5" stroke-linecap="round"/>
                   </g>
 
-                  <!-- 5 mL pointer label for bottom mixture -->
+                  <!-- 5 mL pointer label for bottom extract -->
                   <line x1="108" y1="252" x2="86" y2="252" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>
                   <rect x="14" y="230" width="76" height="44" rx="22" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
                   <text x="52" y="260" text-anchor="middle" font-size="22" font-weight="900" fill="#1E293B">5 mL</text>
@@ -1238,15 +1356,15 @@
                 </svg>
               </div>
 
-              <!-- Scene 4B: Stratified Test Tube with White DNA Layer + 6x (person + tube) badge -->
+              <!-- Scene 4B: Stratified Test Tube (1:1 ratio — 5 mL Ethanol / 5 mL Extract) with White DNA Layer -->
               <div class="scene-card" style="padding-bottom: 86px;">
-                <svg class="scene-svg" viewBox="0 0 300 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <svg class="scene-svg" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <!-- Upright Test Tube -->
-                  <g transform="translate(120 165)">
-                    <!-- Top 2x Ethanol Layer -->
-                    <rect x="-32" y="-76" width="64" height="104" fill="#7DD3FC"/>
+                  <g transform="translate(148 165)">
+                    <!-- Top 5 mL Ethanol Layer (1:1 height) -->
+                    <rect x="-32" y="-54" width="64" height="82" fill="#7DD3FC"/>
 
-                    <!-- Bottom 5 mL Green Layer -->
+                    <!-- Bottom 5 mL Green Extract Layer (1:1 height) -->
                     <path d="M-32 28H32V84C32 102 18 116 0 116C-18 116 -32 102 -32 84V28Z" fill="#84CC16"/>
 
                     <!-- Clear Phase Boundary -->
@@ -1267,11 +1385,20 @@
                     <line x1="-42" y1="-128" x2="42" y2="-128" stroke="#1E293B" stroke-width="5" stroke-linecap="round"/>
                   </g>
 
+                  <!-- Left 1:1 volume labels (5 mL Ethanol / 5 mL Extract) -->
+                  <line x1="86" y1="152" x2="112" y2="152" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+                  <rect x="10" y="132" width="76" height="40" rx="20" fill="#E0F2FE" stroke="#1E293B" stroke-width="3"/>
+                  <text x="48" y="159" text-anchor="middle" font-size="20" font-weight="900" fill="#1E293B">5 mL</text>
+
+                  <line x1="86" y1="234" x2="112" y2="234" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+                  <rect x="10" y="214" width="76" height="40" rx="20" fill="#ECFCCB" stroke="#1E293B" stroke-width="3"/>
+                  <text x="48" y="241" text-anchor="middle" font-size="20" font-weight="900" fill="#1E293B">5 mL</text>
+
                   <!-- DNA Callout Pointer -->
-                  <line x1="158" y1="176" x2="196" y2="176" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
-                  <circle cx="156" cy="176" r="5" fill="#1E293B"/>
-                  <rect x="196" y="150" width="94" height="52" rx="26" fill="#FFFFFF" stroke="#1E293B" stroke-width="4"/>
-                  <text x="243" y="185" text-anchor="middle" font-size="26" font-weight="900" fill="#1E293B">DNA</text>
+                  <line x1="186" y1="176" x2="216" y2="176" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
+                  <circle cx="184" cy="176" r="5" fill="#1E293B"/>
+                  <rect x="216" y="150" width="94" height="52" rx="26" fill="#FFFFFF" stroke="#1E293B" stroke-width="4"/>
+                  <text x="263" y="185" text-anchor="middle" font-size="26" font-weight="900" fill="#1E293B">DNA</text>
                 </svg>
 
                 <!-- Visual "1 tube per person" 6-pair badge (6 people, 6 tubes) -->
