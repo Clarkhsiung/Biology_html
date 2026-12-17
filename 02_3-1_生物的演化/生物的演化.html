@@ -139,7 +139,7 @@
     white-space: nowrap;
   }
   .nav-dock:hover .nav-items, .nav-dock.open .nav-items, .nav-dock.pinned .nav-items {
-    max-width: 980px; opacity: 1;
+    max-width: 1120px; opacity: 1;
   }
   .nav-dock button, .nav-dock a {
     background: transparent; color: #f8fafc; border: 1px solid rgba(255,255,255,.24);
@@ -1488,6 +1488,70 @@
     display: flex; align-items: center; justify-content: center;
   }
 
+  /* === Slide 18: Common Ancestor (Interactive Branching Tree) === */
+  .ca-grid {
+    display: grid; grid-template-columns: 1.16fr 0.84fr; gap: 26px;
+    flex: 1; min-height: 0; align-items: stretch;
+  }
+  .ca-tree-card {
+    background: rgba(255,255,255,.96);
+    border: 3.5px solid var(--line-strong);
+    border-radius: 26px; padding: 18px 22px 16px;
+    box-shadow: 0 18px 44px rgba(34,23,32,.10);
+    display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    overflow: hidden;
+  }
+  .ca-ctrl-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex: none;
+  }
+  .ca-pill-btn {
+    flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 10px 16px; border-radius: 999px;
+    border: 3px solid var(--bc, var(--forest));
+    background: #fff; color: var(--ink);
+    font-family: inherit; font-size: 26px; font-weight: 900; cursor: pointer;
+    transition: all .2s ease;
+  }
+  .ca-pill-btn:hover, .ca-pill-btn.active {
+    background: var(--bc, var(--forest)); color: #fff;
+    box-shadow: 0 8px 20px color-mix(in srgb, var(--bc, var(--forest)) 30%, transparent);
+    transform: translateY(-2px);
+  }
+  .ca-svg-wrap {
+    flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center;
+  }
+  .ca-svg { width: 100%; height: 100%; max-height: 555px; display: block; }
+  .ca-svg .ca-branch { transition: stroke .25s ease, stroke-width .25s ease, opacity .25s ease; }
+  .ca-svg .ca-node-g { cursor: pointer; transition: transform .2s ease; }
+  .ca-explain-bar {
+    flex: none; padding: 14px 20px; border-radius: 16px;
+    background: rgba(48,115,81,.11); border-left: 8px solid var(--forest);
+    font-size: 28px; font-weight: 800; color: var(--ink); line-height: 1.3;
+  }
+  .ca-info-col {
+    display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+    min-height: 0;
+  }
+  .ca-card {
+    background: rgba(255,255,255,.96);
+    border: 3px solid var(--line-strong);
+    border-left: 11px solid var(--cc, var(--forest));
+    border-radius: 22px; padding: 18px 24px;
+    box-shadow: 0 12px 30px rgba(34,23,32,.08);
+    display: flex; flex-direction: column; justify-content: center; gap: 6px;
+    flex: 1;
+  }
+  .ca-card-tag {
+    font-size: 24px; font-weight: 900; color: var(--cc, var(--forest));
+    letter-spacing: .01em;
+  }
+  .ca-card-en {
+    font-size: 38px; font-weight: 900; color: var(--ink); line-height: 1.15;
+  }
+  .ca-card-zh {
+    font-size: 32px; font-weight: 800; color: var(--ink-2); line-height: 1.24;
+  }
+
 </style>
 </head>
 <body>
@@ -1525,7 +1589,7 @@
   <section class="slide" data-title="02｜Part 1: Pokémon Evolution vs. Biological Evolution">
     <div class="s-head">
       <h2 class="s-title">Is Pokémon "Evolution" True Evolution? <span class="s-title-zh">(演化)</span></h2>
-      <div class="s-num">02 / 22</div>
+      <div class="s-num">02 / 23</div>
     </div>
     <div class="s-body" style="justify-content:space-between;gap:24px;">
       <!-- Big Caterpie -> Rayquaza Visual -->
@@ -1568,7 +1632,7 @@
   <section class="slide" data-title="03｜🎬 Part 2: Lamarck's Use and Disuse Animation">
     <div class="s-head">
       <h2 class="s-title">Lamarck's Theory: Use and Disuse <span class="s-title-zh">(用進廢退說)</span></h2>
-      <div class="s-num">03 / 22</div>
+      <div class="s-num">03 / 23</div>
     </div>
     <div class="s-body">
       <div class="anim-stage">
@@ -1639,7 +1703,7 @@
     <div class="s-head has-finding">
       <div class="s-finding-row">
         <div class="s-finding-title"><span class="s-finding-pill" style="background:var(--coral);box-shadow:0 6px 16px rgba(224,36,72,.26);">Counterevidence</span></div>
-        <div class="s-num">04 / 22</div>
+        <div class="s-num">04 / 23</div>
       </div>
       <h2 class="s-title">Weismann's Mouse Tail Experiment <span class="s-title-zh">(魏斯曼斷尾實驗)</span></h2>
     </div>
@@ -1694,7 +1758,7 @@
   <section class="slide" data-title="05｜Part 4a: Darwin & HMS Beagle Route (1831–1836)">
     <div class="s-head">
       <h2 class="s-title">Darwin's Voyage: HMS Beagle (1831–1836) <span class="s-title-zh">(達爾文航線)</span></h2>
-      <div class="s-num">05 / 22</div>
+      <div class="s-num">05 / 23</div>
     </div>
     <div class="s-body" style="justify-content:space-between;gap:20px;">
       <div style="display:grid;grid-template-columns:0.32fr 0.68fr;gap:36px;align-items:center;">
@@ -1723,7 +1787,7 @@
     <div class="s-head has-finding">
       <div class="s-finding-row">
         <div class="s-finding-title"><span class="s-finding-pill">Finding</span></div>
-        <div class="s-num">06 / 22</div>
+        <div class="s-num">06 / 23</div>
       </div>
       <h2 class="s-title">Galapagos Finches <span class="s-title-zh">(達爾文雀／鷽鳥輻射演化)</span></h2>
     </div>
@@ -1763,7 +1827,7 @@
     <div class="s-head has-finding">
       <div class="s-finding-row">
         <div class="s-finding-title"><span class="s-finding-pill">Finding</span></div>
-        <div class="s-num">07 / 22</div>
+        <div class="s-num">07 / 23</div>
       </div>
       <h2 class="s-title">Galapagos Giant Tortoises: Neck & Shell <span class="s-title-zh">(加拉巴哥象龜)</span></h2>
     </div>
@@ -1793,7 +1857,7 @@
     <div class="s-head has-finding">
       <div class="s-finding-row">
         <div class="s-finding-title"><span class="s-finding-pill">Finding</span></div>
-        <div class="s-num">08 / 22</div>
+        <div class="s-num">08 / 23</div>
       </div>
       <h2 class="s-title">South American Fossils: Living vs. Extinct <span class="s-title-zh">(雕齒獸與犰狳)</span></h2>
     </div>
@@ -1834,7 +1898,7 @@
     <div class="s-head has-finding">
       <div class="s-finding-row">
         <div class="s-finding-title"><span class="s-finding-pill">Finding</span></div>
-        <div class="s-num">09 / 22</div>
+        <div class="s-num">09 / 23</div>
       </div>
       <h2 class="s-title">Artificial Selection in Pigeons <span class="s-title-zh">(人擇鴿子驗證天擇)</span></h2>
     </div>
@@ -1850,7 +1914,7 @@
   <section class="slide" data-title="10｜🪑 Part 5b: Malthus's Population Theory (Musical Chairs)">
     <div class="s-head">
       <h2 class="s-title">Malthus's Population Theory <span class="s-title-zh">(馬爾薩斯的《人口論》)</span></h2>
-      <div class="s-num">10 / 22</div>
+      <div class="s-num">10 / 23</div>
     </div>
     <div class="s-body">
       <div class="split-img" style="grid-template-columns:1.05fr 0.95fr;gap:44px;">
@@ -1881,7 +1945,7 @@
   <section class="slide" id="slide-ns" data-title="11｜🎬 Part 6: Natural Selection Process (天擇說發生流程)">
     <div class="s-head">
       <h2 class="s-title" style="font-size:80px;">Natural Selection Process <span class="s-title-zh" style="font-size:44px;">(天擇說發生流程)</span></h2>
-      <div class="s-num">11 / 22</div>
+      <div class="s-num">11 / 23</div>
     </div>
 
     <div class="s-body" style="justify-content:space-between;gap:12px;">
@@ -2046,7 +2110,7 @@
   <section class="slide" data-title="12｜🦒 Part 6b: Descent with modification (演化：後代和祖先之間特徵的改變過程)">
     <div class="s-head">
       <h2 class="s-title" style="font-size:90px;">Descent with modification <span class="s-title-zh" style="font-size:46px;">(演化的定義)</span></h2>
-      <div class="s-num">12 / 22</div>
+      <div class="s-num">12 / 23</div>
     </div>
     <div class="s-body" style="justify-content:space-between;gap:20px;">
       <!-- Main Definition Banner -->
@@ -2078,7 +2142,7 @@
   <section class="slide" data-title="13｜🎬 Part 6c: Descent with modification (何謂修飾／改變 &amp; Game)">
     <div class="s-head">
       <h2 class="s-title" style="font-size:90px;">Descent with modification <span class="s-title-zh" style="font-size:46px;">(何謂修飾／改變)</span></h2>
-      <div class="s-num">13 / 22</div>
+      <div class="s-num">13 / 23</div>
     </div>
     <div class="s-body" style="position:relative;">
       <div class="mod-layout">
@@ -2132,11 +2196,146 @@
     </div>
   </section>
 
-  <!-- ==================== 14. PART 6b: CONCEPT CHECK QUIZ (CHINESE-PRIMARY + CONCISE EN) ==================== -->
-  <section class="slide" data-title="14｜✅ Part 6b: Concept Check — 這是哪一派的說法？">
+  <!-- ==================== 14. COMMON ANCESTOR (DWM 分支越演越多 ⇄ 逆向溯祖) ==================== -->
+  <section class="slide" id="slide-common-ancestor" data-title="14｜🌳 Common Ancestor (DWM 分支演化與溯祖)">
+    <div class="s-head">
+      <h2 class="s-title" style="font-size:96px;">Common Ancestor <span class="s-title-zh" style="font-size:48px;">(共同祖先)</span></h2>
+      <div class="s-num">14 / 23</div>
+    </div>
+    <div class="s-body" style="justify-content:space-between;gap:16px;">
+      <div class="ca-grid">
+        <!-- Left: Interactive DWM Forward vs. Trace-Back Common Ancestor Tree -->
+        <div class="ca-tree-card">
+          <div class="ca-ctrl-row">
+            <button type="button" id="ca-btn-fwd" class="ca-pill-btn active" style="--bc:#307351;" onclick="setCADir('fwd')">
+              🌱 DWM ➔
+            </button>
+            <button type="button" id="ca-btn-back" class="ca-pill-btn" style="--bc:#3259A8;" onclick="setCADir('back')">
+              🔍 ⬅ Trace Back
+            </button>
+          </div>
+
+          <div class="ca-svg-wrap">
+            <svg class="ca-svg" viewBox="0 0 980 540" aria-label="Descent with Modification branching into more species and tracing back to a Common Ancestor">
+              <defs>
+                <radialGradient id="caRootGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#3259A8" stop-opacity=".40"/>
+                  <stop offset="100%" stop-color="#3259A8" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect x="18" y="14" width="944" height="456" rx="22" fill="#F8FAFC" stroke="rgba(34,23,32,.12)" stroke-width="2.5"/>
+
+              <!-- Column Labels -->
+              <text x="162" y="48" text-anchor="middle" font-size="24" font-weight="900" fill="#4E5B68">Ancestor</text>
+              <text x="485" y="48" text-anchor="middle" font-size="24" font-weight="900" fill="#307351">Modification</text>
+              <text x="810" y="48" text-anchor="middle" font-size="24" font-weight="900" fill="#4E5B68">Species</text>
+
+              <!-- Branches from Common Ancestor -> 2 -> 4 diverse species -->
+              <path id="ca-b1" class="ca-branch" d="M 160 250 C 265 250, 290 155, 395 155" fill="none" stroke="#307351" stroke-width="12" stroke-linecap="round"/>
+              <path id="ca-b2" class="ca-branch" d="M 160 250 C 265 250, 290 345, 395 345" fill="none" stroke="#307351" stroke-width="12" stroke-linecap="round"/>
+
+              <!-- Upper Sub-branches -->
+              <path id="ca-b3" class="ca-branch" d="M 395 155 C 500 155, 535 100, 668 100" fill="none" stroke="#307351" stroke-width="10" stroke-linecap="round"/>
+              <path id="ca-b4" class="ca-branch" d="M 395 155 C 500 155, 535 198, 668 198" fill="none" stroke="#307351" stroke-width="10" stroke-linecap="round"/>
+
+              <!-- Lower Sub-branches -->
+              <path id="ca-b5" class="ca-branch" d="M 395 345 C 500 345, 535 296, 668 296" fill="none" stroke="#307351" stroke-width="10" stroke-linecap="round"/>
+              <path id="ca-b6" class="ca-branch" d="M 395 345 C 500 345, 535 396, 668 396" fill="none" stroke="#307351" stroke-width="10" stroke-linecap="round"/>
+
+              <!-- Modification badges along branches -->
+              <g id="ca-mod-badges">
+                <rect x="478" y="80" width="110" height="36" rx="18" fill="#ECFDF5" stroke="#307351" stroke-width="2.5"/>
+                <text x="533" y="105" text-anchor="middle" font-size="21" font-weight="900" fill="#166534">+ Mod</text>
+                <rect x="478" y="180" width="110" height="36" rx="18" fill="#ECFDF5" stroke="#307351" stroke-width="2.5"/>
+                <text x="533" y="205" text-anchor="middle" font-size="21" font-weight="900" fill="#166534">+ Mod</text>
+                <rect x="478" y="278" width="110" height="36" rx="18" fill="#ECFDF5" stroke="#307351" stroke-width="2.5"/>
+                <text x="533" y="303" text-anchor="middle" font-size="21" font-weight="900" fill="#166534">+ Mod</text>
+                <rect x="478" y="378" width="110" height="36" rx="18" fill="#ECFDF5" stroke="#307351" stroke-width="2.5"/>
+                <text x="533" y="403" text-anchor="middle" font-size="21" font-weight="900" fill="#166534">+ Mod</text>
+              </g>
+
+              <!-- Mid Branching Nodes -->
+              <circle cx="395" cy="155" r="15" fill="#fff" stroke="#307351" stroke-width="6" id="ca-mid-1"/>
+              <circle cx="395" cy="345" r="15" fill="#fff" stroke="#307351" stroke-width="6" id="ca-mid-2"/>
+
+              <!-- Root Node: Common Ancestor -->
+              <g class="ca-node-g" onclick="setCADir('back')">
+                <circle id="ca-root-halo" cx="160" cy="250" r="64" fill="url(#caRootGlow)" opacity="0.25"/>
+                <circle id="ca-root-dot" cx="160" cy="250" r="34" fill="#307351" stroke="#fff" stroke-width="6"/>
+                <text x="160" y="259" text-anchor="middle" font-size="25" font-weight="900" fill="#fff">祖</text>
+                <rect x="34" y="304" width="256" height="82" rx="16" fill="#EFF6FF" stroke="#3259A8" stroke-width="3.5"/>
+                <text x="162" y="338" text-anchor="middle" font-size="23" font-weight="900" fill="#3259A8">Common Ancestor</text>
+                <text x="162" y="370" text-anchor="middle" font-size="24" font-weight="900" fill="#221720">共同祖先</text>
+              </g>
+
+              <!-- 4 Present-day Diverse Species Cards -->
+              <g transform="translate(682, 64)">
+                <rect x="0" y="0" width="256" height="72" rx="16" fill="#FFFBEB" stroke="#D48A00" stroke-width="3"/>
+                <text x="22" y="49" font-size="36">🐦</text>
+                <text x="78" y="47" font-size="30" font-weight="900" fill="#B45309">Species A</text>
+              </g>
+              <g transform="translate(682, 162)">
+                <rect x="0" y="0" width="256" height="72" rx="16" fill="#ECFDF5" stroke="#307351" stroke-width="3"/>
+                <text x="22" y="49" font-size="36">🐦</text>
+                <text x="78" y="47" font-size="30" font-weight="900" fill="#307351">Species B</text>
+              </g>
+              <g transform="translate(682, 260)">
+                <rect x="0" y="0" width="256" height="72" rx="16" fill="#EFF6FF" stroke="#3259A8" stroke-width="3"/>
+                <text x="22" y="49" font-size="36">🐦</text>
+                <text x="78" y="47" font-size="30" font-weight="900" fill="#3259A8">Species C</text>
+              </g>
+              <g transform="translate(682, 358)">
+                <rect x="0" y="0" width="256" height="72" rx="16" fill="#FEF2F2" stroke="#E02448" stroke-width="3"/>
+                <text x="22" y="49" font-size="36">🐦</text>
+                <text x="78" y="47" font-size="30" font-weight="900" fill="#E02448">Species D</text>
+              </g>
+
+              <!-- Dynamic Bottom Direction Axis -->
+              <line id="ca-axis-line" x1="80" y1="504" x2="880" y2="504" stroke="#307351" stroke-width="6" stroke-linecap="round"/>
+              <polygon id="ca-arrow-right" points="904,504 872,489 872,519" fill="#307351"/>
+              <polygon id="ca-arrow-left" points="56,504 88,489 88,519" fill="#3259A8" opacity="0"/>
+              <text id="ca-axis-txt" x="480" y="534" text-anchor="middle" font-size="26" font-weight="900" fill="#307351">
+                DWM → More Species ➔
+              </text>
+            </svg>
+          </div>
+
+          <div id="ca-explain" class="ca-explain-bar" style="font-size:34px;text-align:center;">
+            🌱 <strong>DWM</strong> → 生物越演越多
+          </div>
+        </div>
+
+        <!-- Right: 3 Minimal Large-Font Keyword Cards -->
+        <div class="ca-info-col">
+          <div class="ca-card" style="--cc:var(--forest);">
+            <div class="ca-card-tag">1️⃣ Forward · DWM</div>
+            <div class="ca-card-en" style="font-size:46px;">More Species</div>
+            <div class="ca-card-zh" style="font-size:36px;">物種越演越多</div>
+          </div>
+
+          <div class="ca-card" style="--cc:var(--royal);">
+            <div class="ca-card-tag">2️⃣ Trace Back · 溯祖</div>
+            <div class="ca-card-en" style="font-size:46px;">Common Ancestor</div>
+            <div class="ca-card-zh" style="font-size:36px;">共同祖先</div>
+          </div>
+
+          <div class="ca-card" style="--cc:var(--coral);">
+            <div class="ca-card-tag">3️⃣ Check</div>
+            <div class="ca-card-zh" style="color:var(--ink);font-weight:900;font-size:36px;">分支點越近 → 親緣？</div>
+            <div style="margin-top:8px;">
+              <span class="blur-ans" style="font-size:38px;padding:8px 22px;" onclick="this.classList.toggle('revealed')">越近 (Closer)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 15. PART 6b: CONCEPT CHECK QUIZ (CHINESE-PRIMARY + CONCISE EN) ==================== -->
+  <section class="slide" data-title="15｜✅ Part 6b: Concept Check — 這是哪一派的說法？">
     <div class="s-head">
       <h2 class="s-title">這是哪一派的說法？ <span class="s-title-zh">(Concept Check)</span></h2>
-      <div class="s-num">14 / 22</div>
+      <div class="s-num">15 / 23</div>
     </div>
     <div class="s-body" style="justify-content:space-between;gap:16px;">
       <div class="quiz-stage-layout" id="theory-quiz">
@@ -2180,10 +2379,10 @@
   </section>
 
   <!-- ==================== 14. MODERN THEORY OF EVOLUTION: DUAL-TRACK TIMELINE ==================== -->
-  <section class="slide" id="slide-modern-tl" data-title="15｜🧬 Modern Theory of Evolution (現代演化理論：雙軌時間軸)">
+  <section class="slide" id="slide-modern-tl" data-title="16｜🧬 Modern Theory of Evolution (現代演化理論：雙軌時間軸)">
     <div class="s-head">
       <h2 class="s-title" style="font-size:84px;">Modern Theory of Evolution <span class="s-title-zh" style="font-size:48px;">(現代演化理論)</span></h2>
-      <div class="s-num">15 / 22</div>
+      <div class="s-num">16 / 23</div>
     </div>
 
     <div class="s-body" style="justify-content:space-between;gap:14px;">
@@ -2381,10 +2580,10 @@
   </section>
 
   <!-- ==================== 15. MODERN THEORY OF EVOLUTION: VISUAL FLOW ==================== -->
-  <section class="slide" id="slide-modern-flow" data-title="16｜🧬 Modern Theory of Evolution (DNA → 性狀 → 適應力)">
+  <section class="slide" id="slide-modern-flow" data-title="17｜🧬 Modern Theory of Evolution (DNA → 性狀 → 適應力)">
     <div class="s-head">
       <h2 class="s-title" style="font-size:84px;">Modern Theory of Evolution <span class="s-title-zh" style="font-size:48px;">(現代演化理論)</span></h2>
-      <div class="s-num">16 / 22</div>
+      <div class="s-num">17 / 23</div>
     </div>
 
     <div class="s-body">
@@ -2616,10 +2815,10 @@
   </section>
 
   <!-- ==================== 14. MISUNDERSTANDING (MARCH OF PROGRESS O/X) ==================== -->
-  <section class="slide" id="slide-misunderstanding" data-title="17｜❓ Misunderstanding (演化的常見迷思)">
+  <section class="slide" id="slide-misunderstanding" data-title="18｜❓ Misunderstanding (演化的常見迷思)">
     <div class="s-head">
       <h2 class="s-title">Misunderstanding <span class="s-title-zh">(演化的常見迷思)</span></h2>
-      <div class="s-num">17 / 22</div>
+      <div class="s-num">18 / 23</div>
     </div>
     <div class="s-body" style="justify-content:space-between;gap:20px;">
       <div class="mis-stage">
@@ -2642,11 +2841,11 @@
     </div>
   </section>
 
-    <!-- ==================== 17. SEXUAL SELECTION (性擇、補充) ==================== -->
-  <section class="slide" id="slide-sexual-selection" data-title="18｜🦚 Sexual Selection (性擇、補充)">
+    <!-- ==================== 19. SEXUAL SELECTION (性擇、補充) ==================== -->
+  <section class="slide" id="slide-sexual-selection" data-title="19｜🦚 Sexual Selection (性擇、補充)">
     <div class="s-head">
       <h2 class="s-title">Sexual Selection <span class="s-title-zh">(性擇、補充)</span></h2>
-      <div class="s-num">18 / 22</div>
+      <div class="s-num">19 / 23</div>
     </div>
     <div class="s-body" style="align-items:center;justify-content:center;padding:8px 0;">
       <div style="height:100%;max-height:800px;aspect-ratio:1/1;background:#FFFFFF;border:4px solid var(--line-strong);border-radius:28px;overflow:hidden;box-shadow:0 20px 50px rgba(34,23,32,.14);display:flex;align-items:center;justify-content:center;">
@@ -2654,10 +2853,10 @@
       </div>
     </div>
   </section>
-<section class="slide" id="slide-human-errors" data-title="19｜📖 人類這個不良品 (Human Errors)">
+<section class="slide" id="slide-human-errors" data-title="20｜📖 人類這個不良品 (Human Errors)">
     <div class="s-head">
       <h2 class="s-title">人類這個不良品 <span class="s-title-zh">(Human Errors)</span></h2>
-      <div class="s-num">19 / 22</div>
+      <div class="s-num">20 / 23</div>
     </div>
     <div class="s-body">
       <div class="book-layout">
@@ -2688,14 +2887,14 @@
   </section>
 
   <!-- ==================== 16. TEST: GMO / BREEDING / AI (BLUR-MASK QUIZ) ==================== -->
-  <section class="slide" id="slide-test-gmo" data-title="20｜🧪 Test: GMO / Breeding (育種) / AI">
+  <section class="slide" id="slide-test-gmo" data-title="21｜🧪 Test: GMO / Breeding (育種) / AI">
     <div class="s-head">
       <div style="display:flex;align-items:baseline;gap:20px;">
         <h2 class="s-title" style="font-size:96px;">Test <span class="s-title-zh" style="font-size:46px;">(GMO · Breeding 育種 · AI)</span></h2>
       </div>
       <div style="display:flex;align-items:center;gap:18px;">
         <button type="button" class="btn primary" style="font-size:26px;padding:10px 24px;" onclick="toggleAllBlurInSlide(this)">👁️ Reveal / Hide All</button>
-        <div class="s-num">20 / 22</div>
+        <div class="s-num">21 / 23</div>
       </div>
     </div>
 
@@ -2762,10 +2961,10 @@
       </div>
     </div>
   </section>
-  <section class="slide" data-title="21｜📜 History of Evolutionary Thought (演化科學史時間軸)">
+  <section class="slide" data-title="22｜📜 History of Evolutionary Thought (演化科學史時間軸)">
     <div class="s-head">
       <h2 class="s-title" style="font-size:80px;">History of Evolutionary Thought <span class="s-title-zh" style="font-size:44px;">(生物演化科學史：19世紀前→20世紀)</span></h2>
-      <div class="s-num">21 / 22</div>
+      <div class="s-num">22 / 23</div>
     </div>
 
     <div class="s-body" style="justify-content:space-between;">
@@ -3209,10 +3408,10 @@
   </section>
 
   <!-- ==================== 17. DARWIN AWARDS ==================== -->
-  <section class="slide" id="slide-darwin-awards" data-title="22｜🏆 Darwin Awards (達爾文獎)">
+  <section class="slide" id="slide-darwin-awards" data-title="23｜🏆 Darwin Awards (達爾文獎)">
     <div class="s-head">
       <h2 class="s-title">Darwin Awards <span class="s-title-zh">(達爾文獎)</span></h2>
-      <div class="s-num">22 / 22</div>
+      <div class="s-num">23 / 23</div>
     </div>
     <div class="s-body">
       <div class="da-grid">
@@ -3327,16 +3526,17 @@
     <button onclick="go(2)" style="border-color:#FFCA3A;color:#FDE047;">🦒 Lamarck</button>
     <button onclick="go(9)" style="border-color:#fb923c;color:#fdba74;">🪑 Malthus</button>
     <button onclick="go(10)" style="border-color:#4ADE80;color:#86EFAC;">🎬 Selection</button>
-    <button onclick="go(13)" style="border-color:#60A5FA;color:#93C5FD;">✅ Quiz</button>
-    <button onclick="go(14)" style="border-color:#C084FC;color:#E9D5FF;">🧬 Modern</button>
-    <button onclick="go(20)" style="border-color:#34D399;color:#6EE7B7;">🗺️ Timeline</button>
-    <button onclick="go(21)" style="border-color:#FBBF24;color:#FDE68A;">🏆 Awards</button>
+    <button onclick="go(13)" style="border-color:#2DD4BF;color:#99F6E4;">🌳 Ancestor</button>
+    <button onclick="go(14)" style="border-color:#60A5FA;color:#93C5FD;">✅ Quiz</button>
+    <button onclick="go(15)" style="border-color:#C084FC;color:#E9D5FF;">🧬 Modern</button>
+    <button onclick="go(21)" style="border-color:#34D399;color:#6EE7B7;">🗺️ Timeline</button>
+    <button onclick="go(22)" style="border-color:#FBBF24;color:#FDE68A;">🏆 Awards</button>
     <button onclick="openVocabModal('Natural selection', false)" style="border-color:#93C5FD;color:#BFDBFE;">🔊 Vocab</button>
     <button onclick="toggleOverview()">Grid (O)</button>
     <button onclick="toggleFS()">Full (F)</button>
   </div>
   <div class="nav-handle" onclick="document.getElementById('nav-dock').classList.toggle('pinned')">
-    <span>☰</span><span id="nav-idx">1 / 22</span>
+    <span>☰</span><span id="nav-idx">1 / 23</span>
   </div>
 </div>
 
@@ -4220,6 +4420,54 @@ go(hm ? parseInt(hm[1], 10) - 1 : 0);
   syncFromTrack();
 })();
 
+// ==================== Slide 14: Common Ancestor (DWM Forward ⇄ Trace Back) ====================
+function setCADir(dir) {
+  const btnFwd = document.getElementById('ca-btn-fwd');
+  const btnBack = document.getElementById('ca-btn-back');
+  const branches = ['ca-b1','ca-b2','ca-b3','ca-b4','ca-b5','ca-b6'].map(id => document.getElementById(id));
+  const mid1 = document.getElementById('ca-mid-1');
+  const mid2 = document.getElementById('ca-mid-2');
+  const rootDot = document.getElementById('ca-root-dot');
+  const rootHalo = document.getElementById('ca-root-halo');
+  const modBadges = document.getElementById('ca-mod-badges');
+  const axisLine = document.getElementById('ca-axis-line');
+  const arrowR = document.getElementById('ca-arrow-right');
+  const arrowL = document.getElementById('ca-arrow-left');
+  const axisTxt = document.getElementById('ca-axis-txt');
+  const exp = document.getElementById('ca-explain');
+  if (!btnFwd || !btnBack || !exp) return;
+
+  const isFwd = dir === 'fwd';
+  btnFwd.classList.toggle('active', isFwd);
+  btnBack.classList.toggle('active', !isFwd);
+
+  const color = isFwd ? '#307351' : '#3259A8';
+  branches.forEach(b => { if (b) b.setAttribute('stroke', color); });
+  if (mid1) mid1.setAttribute('stroke', color);
+  if (mid2) mid2.setAttribute('stroke', color);
+  if (rootDot) rootDot.setAttribute('fill', color);
+  if (rootHalo) rootHalo.setAttribute('opacity', isFwd ? '0.25' : '0.95');
+  if (modBadges) modBadges.style.opacity = isFwd ? '1' : '0.35';
+  if (axisLine) axisLine.setAttribute('stroke', color);
+  if (arrowR) arrowR.setAttribute('opacity', isFwd ? '1' : '0');
+  if (arrowL) arrowL.setAttribute('opacity', isFwd ? '0' : '1');
+  if (axisTxt) {
+    axisTxt.setAttribute('fill', color);
+    axisTxt.textContent = isFwd
+      ? 'DWM → More Species ➔'
+      : '⬅ Trace Back → Common Ancestor';
+  }
+  if (isFwd) {
+    exp.style.background = 'rgba(48,115,81,.11)';
+    exp.style.borderLeftColor = '#307351';
+    exp.innerHTML = '🌱 <strong>DWM</strong> → 生物越演越多';
+  } else {
+    exp.style.background = 'rgba(50,89,168,.11)';
+    exp.style.borderLeftColor = '#3259A8';
+    exp.innerHTML = '🔍 <strong>Trace Back</strong> → Common Ancestor（共同祖先）';
+  }
+}
+
 // ==================== Slide 14: Misunderstanding O / X Choice ====================
 function pickMisOX(choice) {
   const btnO = document.getElementById('mis-btn-o');
@@ -4297,6 +4545,7 @@ function toggleAllBlurInSlide(btn) {
     { key: 'Adaptation',             cat: 'term',   syl: 'ad · ap · ta · tion',                   ipa: '/ˌæd.æpˈteɪ.ʃən/',                zh: '適應',               aliases: ['Adaptation'] },
     { key: 'Phenotype variation',    cat: 'term',   syl: 'phe · no · type  var · i · a · tion',   ipa: '/ˈfiː.noʊ.taɪp ˌver.iˈeɪ.ʃən/',   zh: '表型變異／個體變異', aliases: ['Phenotype variation'] },
     { key: 'Survival of the fittest',cat: 'term',   syl: 'sur · vi · val  of  the  fit · test',   ipa: '/sɚˈvaɪ.vəl əv ðə ˈfɪt̬.ɪst/',    zh: '適者生存',           aliases: ['Survival of the fittest'] },
+    { key: 'Common ancestor',        cat: 'term',   syl: 'com · mon  an · ces · tor',             ipa: '/ˈkɑː.mən ˈæn.ses.tɚ/',           zh: '共同祖先',           aliases: ['Common ancestor', 'Common Ancestor'] },
     // Scientists (9)
     { key: 'Charles Darwin',         cat: 'person', syl: 'Charles  Dar · win',                    ipa: '/tʃɑːrlz ˈdɑːr.wɪn/',             zh: '查爾斯・達爾文',     aliases: ['Charles Darwin', 'Darwin'] },
     { key: 'Lamarck',                cat: 'person', syl: 'La · marck',                            ipa: '/ləˈmɑːrk/',                      zh: '拉馬克',             aliases: ['Jean-Baptiste Lamarck', 'Lamarck'] },

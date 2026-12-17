@@ -749,6 +749,65 @@
   .ball-chip.active { background: var(--teal); border-color: var(--teal); color: #fff; }
   .ball-svg-box { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
 
+  /* === Slide 05: LUCA (Last Universal Common Ancestor) === */
+  .luca-acro-row {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;
+    flex: none;
+  }
+  .luca-letter-card {
+    background: var(--card);
+    border: 3px solid var(--lc); border-top: 9px solid var(--lc);
+    border-radius: 20px; padding: 10px 18px;
+    display: flex; align-items: center; gap: 16px;
+    box-shadow: 0 10px 24px rgba(20, 30, 40, .07);
+  }
+  .luca-big-ch {
+    width: 66px; height: 66px; border-radius: 16px; flex: none;
+    background: var(--lc); color: #fff;
+    font-size: 46px; font-weight: 900; line-height: 1;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .luca-l-en { font-size: 34px; font-weight: 900; color: var(--ink); line-height: 1.08; }
+  .luca-l-zh { font-size: 24px; font-weight: 800; color: var(--lc); margin-top: 2px; }
+
+  .luca-main-grid {
+    display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 24px;
+    flex: 1; min-height: 0; align-items: stretch;
+  }
+  .luca-tree-card {
+    background: var(--card);
+    border: 3.5px solid var(--line-strong); border-radius: 24px;
+    padding: 16px 20px 14px;
+    box-shadow: 0 14px 36px rgba(20, 30, 40, .08);
+    display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    overflow: hidden;
+  }
+  .luca-note-bar {
+    flex: none; padding: 12px 18px; border-radius: 14px;
+    background: var(--coral-soft); border-left: 8px solid var(--coral);
+    font-size: 26px; font-weight: 900; color: var(--ink); line-height: 1.25;
+  }
+  .luca-ev-col {
+    background: var(--card);
+    border: 3.5px solid var(--line-strong); border-radius: 24px;
+    padding: 18px 24px;
+    box-shadow: 0 14px 36px rgba(20, 30, 40, .08);
+    display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+  }
+  .luca-ev-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding-bottom: 10px; border-bottom: 3px solid var(--line); flex: none;
+  }
+  .luca-ev-item {
+    background: #F8FAFC;
+    border: 2.5px solid var(--line); border-left: 9px solid var(--ec);
+    border-radius: 18px; padding: 14px 18px;
+    display: flex; flex-direction: column; gap: 8px;
+    flex: 1; justify-content: center;
+  }
+  .luca-ev-q { font-size: 28px; font-weight: 900; color: var(--ink); line-height: 1.2; }
+  .luca-ev-a { font-size: 30px; font-weight: 900; color: var(--ec); line-height: 1.22; }
+
 </style>
 </head>
 <body>
@@ -861,18 +920,132 @@
     </div>
   </section>
 
-  <!-- SLIDE 6: PROTISTA 3 SUBGROUPS -->
-  
+  <!-- SLIDE 5: LUCA (ROOT OF THE THREE DOMAINS OF LIFE) -->
+  <section class="slide" id="slide-luca" data-title="LUCA: Root of the 3 Domains (最後共同祖先)">
+    <div class="s-head">
+      <div class="s-head-left">
+        <h2 class="s-title">LUCA</h2>
+        <span class="s-title-zh">最後共同祖先</span>
+      </div>
+      <span class="s-tag">05 / 14</span>
+    </div>
+    <div class="s-body" style="gap:16px;">
+      <!-- Top Acronym Row -->
+      <div class="luca-acro-row">
+        <div class="luca-letter-card" style="--lc:var(--coral);">
+          <div class="luca-big-ch">L</div>
+          <div><div class="luca-l-en">Last</div><div class="luca-l-zh">最後</div></div>
+        </div>
+        <div class="luca-letter-card" style="--lc:var(--amber);">
+          <div class="luca-big-ch">U</div>
+          <div><div class="luca-l-en">Universal</div><div class="luca-l-zh">所有生物</div></div>
+        </div>
+        <div class="luca-letter-card" style="--lc:var(--teal);">
+          <div class="luca-big-ch">C</div>
+          <div><div class="luca-l-en">Common</div><div class="luca-l-zh">共同</div></div>
+        </div>
+        <div class="luca-letter-card" style="--lc:var(--blue);">
+          <div class="luca-big-ch">A</div>
+          <div><div class="luca-l-en">Ancestor</div><div class="luca-l-zh">祖先</div></div>
+        </div>
+      </div>
 
+      <!-- Main 2-Column Content: Tree of Life (3 Domains) + Minimal Evidence Keywords -->
+      <div class="luca-main-grid">
+        <div class="luca-tree-card">
+          <div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center;">
+            <svg viewBox="0 0 940 480" style="width:100%;height:100%;max-height:480px;display:block;" aria-label="Tree of Life rooted at LUCA branching into Bacteria, Archaea, and Eukarya">
+              <defs>
+                <radialGradient id="lucaGlow32" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#F59E0B" stop-opacity=".45"/>
+                  <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect x="12" y="10" width="916" height="460" rx="20" fill="#F8FAFC" stroke="rgba(20,30,40,.12)" stroke-width="2.5"/>
 
-  <!-- SLIDE 5: DESCENT WITH MODIFICATION (CORE TRANSITION) -->
+              <!-- Earlier Origin (dashed) -->
+              <line x1="56" y1="245" x2="225" y2="245" stroke="#94A3B8" stroke-width="8" stroke-dasharray="12 10" stroke-linecap="round"/>
+              <text x="118" y="218" text-anchor="middle" font-size="22" font-weight="800" fill="#64748B">Origin</text>
+
+              <!-- Branch 1: Bacteria -->
+              <path d="M 235 245 C 350 245, 405 95, 560 95" fill="none" stroke="#156A58" stroke-width="13" stroke-linecap="round"/>
+              <!-- Stem to Archaea & Eukarya -->
+              <path d="M 235 245 C 335 245, 370 308, 438 308" fill="none" stroke="#6D28D9" stroke-width="13" stroke-linecap="round"/>
+              <!-- Branch 2: Archaea -->
+              <path d="M 438 308 C 495 308, 510 240, 560 240" fill="none" stroke="#B45309" stroke-width="13" stroke-linecap="round"/>
+              <!-- Branch 3: Eukarya -->
+              <path d="M 438 308 C 495 308, 510 385, 560 385" fill="none" stroke="#1D4ED8" stroke-width="13" stroke-linecap="round"/>
+
+              <!-- Glowing LUCA Root Node -->
+              <circle cx="235" cy="245" r="78" fill="url(#lucaGlow32)"/>
+              <circle cx="235" cy="245" r="46" fill="#D97706" stroke="#fff" stroke-width="6"/>
+              <text x="235" y="255" text-anchor="middle" font-size="30" font-weight="900" fill="#fff">LUCA</text>
+
+              <!-- Minimal LUCA Info Box -->
+              <rect x="64" y="346" width="340" height="92" rx="16" fill="#FFFBEB" stroke="#B45309" stroke-width="3"/>
+              <text x="234" y="384" text-anchor="middle" font-size="26" font-weight="900" fill="#B45309">~3.8–4.0 BYA</text>
+              <text x="234" y="420" text-anchor="middle" font-size="24" font-weight="800" fill="#141E28">Single-celled（單細胞）</text>
+
+              <!-- Three Domains of Life Cards -->
+              <g transform="translate(572, 44)">
+                <rect x="0" y="0" width="336" height="102" rx="18" fill="#ECFDF5" stroke="#156A58" stroke-width="3.5"/>
+                <text x="20" y="65" font-size="44">🦠</text>
+                <text x="80" y="47" font-size="34" font-weight="900" fill="#156A58">Bacteria</text>
+                <text x="80" y="83" font-size="26" font-weight="800" fill="#141E28">細菌域</text>
+              </g>
+              <g transform="translate(572, 189)">
+                <rect x="0" y="0" width="336" height="102" rx="18" fill="#FFFBEB" stroke="#B45309" stroke-width="3.5"/>
+                <text x="20" y="65" font-size="44">🌋</text>
+                <text x="80" y="47" font-size="34" font-weight="900" fill="#B45309">Archaea</text>
+                <text x="80" y="83" font-size="26" font-weight="800" fill="#141E28">古菌域</text>
+              </g>
+              <g transform="translate(572, 334)">
+                <rect x="0" y="0" width="336" height="102" rx="18" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="3.5"/>
+                <text x="20" y="65" font-size="44">🐾</text>
+                <text x="80" y="47" font-size="34" font-weight="900" fill="#1D4ED8">Eukarya</text>
+                <text x="80" y="83" font-size="26" font-weight="800" fill="#141E28">真核生物域</text>
+              </g>
+            </svg>
+          </div>
+          <div class="luca-note-bar" style="font-size:30px;text-align:center;">
+            ⚠️ NOT first life · Last shared ancestor <span class="paren">（非第一個生命）</span>
+          </div>
+        </div>
+
+        <!-- Right: Minimal Shared Traits (Click-to-Reveal) -->
+        <div class="luca-ev-col">
+          <div class="luca-ev-head">
+            <div style="font-size:36px;font-weight:900;color:var(--ink);">🔎 Shared Traits</div>
+            <button type="button" class="btn-reveal" style="font-size:24px;padding:8px 20px;" onclick="toggleSlideBlurs(this)">Reveal All</button>
+          </div>
+
+          <div class="luca-ev-item" style="--ec:var(--blue);">
+            <div class="luca-ev-q" style="font-size:30px;">1. Genetic Code</div>
+            <div class="luca-ev-a" style="font-size:40px;"><span class="blur-ans" onclick="toggleBlur(this)">DNA / RNA</span></div>
+          </div>
+
+          <div class="luca-ev-item" style="--ec:var(--teal);">
+            <div class="luca-ev-q" style="font-size:30px;">2. Cell Machinery</div>
+            <div class="luca-ev-a" style="font-size:40px;"><span class="blur-ans" onclick="toggleBlur(this)">Ribosome · ATP</span></div>
+          </div>
+
+          <div class="luca-ev-item" style="--ec:var(--amber);">
+            <div class="luca-ev-q" style="font-size:30px;">3. Cell Boundary</div>
+            <div class="luca-ev-a" style="font-size:40px;"><span class="blur-ans" onclick="toggleBlur(this)">Cell Membrane</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: DESCENT WITH MODIFICATION (CORE TRANSITION) -->
   <section class="slide" data-title="Descent with Modification">
     <div class="s-head">
       <div class="s-head-left">
         <h2 class="s-title">Descent with Modification</h2>
         <span class="s-title-zh">帶有修飾的傳承</span>
       </div>
-      <span class="s-tag">05 / 13</span>
+      <span class="s-tag">06 / 14</span>
     </div>
     <div class="s-body">
       <div class="dwm-grid">
@@ -938,7 +1111,7 @@
         <h2 class="s-title">Evolution evidence</h2>
         <span class="s-title-zh">演化證據</span>
       </div>
-      <span class="s-tag">06 / 13</span>
+      <span class="s-tag">07 / 14</span>
     </div>
     <div class="s-body">
       <div class="ev-layout">
@@ -973,7 +1146,7 @@
         <h2 class="s-title">Comparative Anatomy</h2>
         <span class="s-title-zh">同源・同功・痕跡器官</span>
       </div>
-      <span class="s-tag">07 / 13</span>
+      <span class="s-tag">08 / 14</span>
     </div>
     <div class="s-body">
       <div class="ev-layout">
@@ -999,7 +1172,7 @@
 <section class="slide b-slide" data-title="08 | Homology vs. Analogy on Phylogenetic Trees">
     <div class="s-head">
       <div><span class="s-title">Branching Meaning</span><span class="s-title-sub">How homology &amp; analogy shape trees</span></div>
-      <span class="s-num">08 / 13</span>
+      <span class="s-num">09 / 14</span>
     </div>
     <div class="s-body">
       <div class="split-wide">
@@ -1020,7 +1193,7 @@
 <section class="slide b-slide" data-title="03 | Interactive Lab: Rotatable Nodes">
     <div class="s-head">
       <div><span class="s-title">Rotatable Nodes</span><span class="s-title-sub">Nodes = Common Ancestors <span class="paren">（節點＝共同祖先）</span></span></div>
-      <span class="s-num">09 / 13</span>
+      <span class="s-num">10 / 14</span>
     </div>
     <div class="s-body">
       <div class="split-wide">
@@ -1056,7 +1229,7 @@
         <h2 class="s-title">Warm-up: Build a Tree!</h2>
         <span class="s-title-zh">台灣常見食用丸類分類表</span>
       </div>
-      <span class="s-tag">10 / 13</span>
+      <span class="s-tag">11 / 14</span>
     </div>
     <div class="s-body" style="gap:14px;">
       <div class="ball-wrap">
@@ -1149,7 +1322,7 @@
 <section class="slide b-slide" data-title="04 | Building a Tree: Traits vs. Traits + DNA">
     <div class="s-head">
       <div><span class="s-title">Tree Reconstruction</span><span class="s-title-sub">親緣關係樹的重建 · Traits vs. DNA</span></div>
-      <span class="s-num">11 / 13</span>
+      <span class="s-num">12 / 14</span>
     </div>
     <div class="s-body">
       <div class="split" style="gap:38px;">
@@ -1181,7 +1354,7 @@
 <section class="slide b-slide" data-title="05 | Ancestral &amp; Derived Traits">
     <div class="s-head">
       <div><span class="s-title">Traits &amp; Clades</span><span class="s-title-sub" style="font-size:36px;">祖徵 vs. 衍徵</span></div>
-      <span class="s-num">12 / 13</span>
+      <span class="s-num">13 / 14</span>
     </div>
     <div class="s-body">
       <div class="split-wide">
@@ -1208,7 +1381,7 @@
         <button class="btn" onclick="pzZoom(1/1.35)">- Zoom Out</button>
         <button class="btn primary" onclick="pzReset()">Reset</button>
         <span id="pz-pct" style="font-family:var(--font-mono);font-size:32px;font-weight:900;color:var(--teal);min-width:100px;text-align:center;">100%</span>
-        <span class="s-num">13 / 13</span>
+        <span class="s-num">14 / 14</span>
       </div>
     </div>
     <div class="s-body">
@@ -1245,12 +1418,13 @@
   <div class="dock" id="dock" title="Auto-hides after 3s · Press N to pin">
     <a href="index.html">🏠 Hub</a>
     <button onclick="prevSlide()" title="Previous">←</button>
-    <span class="dock-pg" id="dockPg">1 / 13</span>
+    <span class="dock-pg" id="dockPg">1 / 14</span>
     <button onclick="nextSlide()" title="Next">→</button>
     <button class="dock-pill-t" onclick="go(3)">📜 Timeline</button>
-    <button class="dock-pill-e" onclick="go(5)">🦴 Evidence</button>
-    <button class="dock-pill-b" onclick="go(9)">🍢 Balls</button>
-    <button class="dock-pill-p" onclick="go(12)">🌳 Pokémon</button>
+    <button class="dock-pill-t" onclick="go(4)">🌐 LUCA</button>
+    <button class="dock-pill-e" onclick="go(6)">🦴 Evidence</button>
+    <button class="dock-pill-b" onclick="go(10)">🍢 Balls</button>
+    <button class="dock-pill-p" onclick="go(13)">🌳 Pokémon</button>
     <button onclick="toggleOverview()" title="Grid (O)">Grid (O)</button>
     <button onclick="toggleFS()" title="Fullscreen (F)">Full (F)</button>
     <button onclick="togglePin()" id="pinBtn" title="Pin/Unpin (N)">📌</button>
