@@ -18,6 +18,7 @@
       --bg-accent-1: rgba(16, 185, 129, 0.10);
       --bg-accent-2: rgba(59, 130, 246, 0.08);
       --surface: #ffffff;
+      --surface-subtle: #f8fafc;
       --surface-elevated: rgba(255, 255, 255, 0.82);
       --border: rgba(15, 23, 42, 0.10);
       --border-hover: rgba(15, 118, 110, 0.42);
@@ -28,6 +29,11 @@
       --bio-soft: rgba(15, 118, 110, 0.11);
       --lab-accent: #1d4ed8;
       --lab-soft: rgba(29, 78, 216, 0.10);
+      --warn-accent: #be123c;
+      --warn-soft: rgba(190, 18, 60, 0.09);
+      --warn-border: rgba(190, 18, 60, 0.24);
+      --ok-accent: #047857;
+      --ok-soft: rgba(4, 120, 87, 0.11);
       --shadow-sm: 0 4px 16px rgba(15, 23, 42, 0.06);
       --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.12);
       --radius-card: 20px;
@@ -39,6 +45,7 @@
       --bg-accent-1: rgba(20, 184, 166, 0.14);
       --bg-accent-2: rgba(59, 130, 246, 0.12);
       --surface: #131d31;
+      --surface-subtle: #0f1829;
       --surface-elevated: rgba(19, 29, 49, 0.84);
       --border: rgba(226, 232, 240, 0.12);
       --border-hover: rgba(45, 212, 191, 0.55);
@@ -49,12 +56,21 @@
       --bio-soft: rgba(45, 212, 191, 0.14);
       --lab-accent: #60a5fa;
       --lab-soft: rgba(96, 165, 250, 0.15);
+      --warn-accent: #fb7185;
+      --warn-soft: rgba(251, 113, 133, 0.14);
+      --warn-border: rgba(251, 113, 133, 0.30);
+      --ok-accent: #34d399;
+      --ok-soft: rgba(52, 211, 153, 0.14);
       --shadow-sm: 0 6px 20px rgba(0, 0, 0, 0.28);
       --shadow-lg: 0 22px 48px rgba(0, 0, 0, 0.45);
     }
 
     *, *::before, *::after {
       box-sizing: border-box;
+    }
+
+    [hidden]:not([hidden="until-found"]) {
+      display: none !important;
     }
 
     html {
@@ -72,6 +88,18 @@
       color: var(--ink-1);
       -webkit-font-smoothing: antialiased;
       line-height: 1.5;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
 
     /* Sticky Online Header */
@@ -122,7 +150,7 @@
     .nav-group {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .nav-link {
@@ -130,8 +158,9 @@
       color: var(--ink-2);
       font-weight: 700;
       font-size: 0.94rem;
-      padding: 8px 15px;
+      padding: 8px 14px;
       border-radius: var(--radius-pill);
+      white-space: nowrap;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
@@ -154,6 +183,7 @@
       place-items: center;
       cursor: pointer;
       font-size: 16px;
+      flex: none;
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
@@ -224,9 +254,10 @@
 
     .section-head {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px 14px;
       margin-bottom: 20px;
       padding-bottom: 12px;
       border-bottom: 2px solid var(--border);
@@ -256,6 +287,11 @@
     .section--lab .section-icon {
       background: var(--lab-soft);
       color: var(--lab-accent);
+    }
+
+    .section--missing .section-icon {
+      background: var(--warn-soft);
+      color: var(--warn-accent);
     }
 
     .section-head h2 {
@@ -384,19 +420,523 @@
       outline-offset: 2px;
     }
 
-    .abc-btn--a {
-      background: #0f766e;
-      color: #ffffff;
+    .abc-btn--a { background: #0f766e; color: #ffffff; }
+    .abc-btn--b { background: #1d4ed8; color: #ffffff; }
+    .abc-btn--c { background: #d97706; color: #ffffff; }
+
+    /* ===== Missing Stats Widget ===== */
+    .ms-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    .abc-btn--b {
-      background: #1d4ed8;
-      color: #ffffff;
+    .ms-btn {
+      font: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-inline-size: 32px;
+      min-block-size: 34px;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
     }
 
-    .abc-btn--c {
-      background: #d97706;
-      color: #ffffff;
+    .ms-btn:hover:not(:disabled) {
+      border-color: var(--border-hover);
+      color: var(--ink-1);
+    }
+
+    .ms-btn:focus-visible {
+      outline: 3px solid var(--bio-accent);
+      outline-offset: 2px;
+    }
+
+    .ms-btn:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .ms-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .ms-tabs-bar {
+      display: flex;
+      align-items: stretch;
+      gap: 4px;
+      padding: 0 clamp(12px, 2vw, 20px);
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      scroll-snap-type: inline proximity;
+      scrollbar-width: none;
+    }
+
+    .ms-tabs-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .ms-class-tab {
+      font: inherit;
+      position: relative;
+      flex: none;
+      scroll-snap-align: start;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-block-size: 50px;
+      padding: 10px 14px;
+      border: 0;
+      background: transparent;
+      color: var(--ink-2);
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+
+    .ms-class-tab:hover {
+      color: var(--ink-1);
+    }
+
+    .ms-class-tab:focus-visible {
+      outline: 2px solid var(--bio-accent);
+      outline-offset: -3px;
+      border-radius: 8px;
+    }
+
+    .ms-class-tab[aria-selected="true"] {
+      color: var(--bio-accent);
+    }
+
+    .ms-class-tab[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 6px 0;
+      border-block-end: 3px solid var(--bio-accent);
+      border-radius: 3px 3px 0 0;
+    }
+
+    .ms-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-inline-size: 22px;
+      padding: 1px 7px;
+      border-radius: var(--radius-pill);
+      font-size: 0.74rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      background: var(--border);
+      color: var(--ink-3);
+    }
+
+    .ms-badge--warn {
+      background: var(--warn-soft);
+      color: var(--warn-accent);
+    }
+
+    .ms-badge--ok {
+      background: var(--ok-soft);
+      color: var(--ok-accent);
+    }
+
+    .ms-body {
+      padding: clamp(16px, 2.5vw, 24px);
+    }
+
+    .ms-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .ms-view-tabs {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 11px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .ms-view-tab {
+      font: inherit;
+      position: relative;
+      min-block-size: 34px;
+      padding: 4px 14px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--ink-2);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .ms-view-tab[aria-selected="true"] {
+      background: var(--surface);
+      color: var(--bio-accent);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    }
+
+    .ms-view-tab[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 10px 2px;
+      border-block-end: 2px solid var(--bio-accent);
+    }
+
+    .ms-toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ms-search {
+      font: inherit;
+      min-block-size: 36px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--ink-1);
+      font-size: 0.88rem;
+      inline-size: min(100%, 220px);
+    }
+
+    .ms-search:focus-visible {
+      outline: 2px solid var(--bio-accent);
+      outline-offset: 1px;
+    }
+
+    .ms-summary-line {
+      font-size: 0.88rem;
+      color: var(--ink-2);
+      margin: 0 0 14px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ms-summary-line strong {
+      color: var(--ink-1);
+    }
+
+    .ms-panel-inner {
+      display: grid;
+      gap: 14px;
+    }
+
+    /* Student table */
+    .ms-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      container-type: inline-size;
+    }
+
+    .ms-table {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+    }
+
+    .ms-table caption {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+
+    .ms-table thead th {
+      background: var(--surface-subtle);
+      color: var(--ink-3);
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-align: start;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ms-table tbody th,
+    .ms-table tbody td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      text-align: start;
+      vertical-align: middle;
+    }
+
+    .ms-table tbody tr:last-child th,
+    .ms-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .ms-alias-cell {
+      white-space: nowrap;
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--ink-1);
+      inline-size: 1%;
+    }
+
+    .ms-alias-inner {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ms-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .ms-tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 7px;
+      background: var(--warn-soft);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-accent);
+      font-size: 0.86rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    @container (width < 460px) {
+      .ms-table, .ms-table thead, .ms-table tbody, .ms-table tr, .ms-table th, .ms-table td {
+        display: block;
+      }
+      .ms-table thead { display: none; }
+      .ms-table tbody {
+        display: grid;
+        gap: 10px;
+        padding: 12px;
+        background: var(--surface-subtle);
+      }
+      .ms-table tr {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 12px 14px;
+      }
+      .ms-table tbody th, .ms-table tbody td {
+        border: 0;
+        padding: 0;
+        inline-size: auto;
+      }
+      .ms-table tbody th {
+        margin-bottom: 8px;
+      }
+      .ms-table td::before {
+        content: "缺交項目";
+        display: block;
+        font-size: 0.75rem;
+        color: var(--ink-3);
+        margin-bottom: 4px;
+      }
+    }
+
+    /* Assignment cards */
+    .ms-item-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .ms-item-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px 14px;
+      padding: 14px 16px;
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ms-item-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--ink-1);
+    }
+
+    .ms-item-stats {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 12px;
+      margin-top: 6px;
+      font-size: 0.82rem;
+      color: var(--ink-2);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ms-progress {
+      inline-size: 100%;
+      block-size: 6px;
+      border-radius: var(--radius-pill);
+      background: var(--border);
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .ms-progress-fill {
+      block-size: 100%;
+      background: var(--bio-accent);
+      border-radius: var(--radius-pill);
+    }
+
+    .ms-alias-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 14px 16px;
+      margin: 0;
+      list-style: none;
+    }
+
+    .ms-alias-pill {
+      padding: 5px 12px;
+      border-radius: 8px;
+      background: var(--warn-soft);
+      border: 1px solid var(--warn-border);
+      color: var(--ink-1);
+      font-size: 0.96rem;
+      font-weight: 700;
+    }
+
+    .ms-empty {
+      padding: 28px 16px;
+      text-align: center;
+      color: var(--ink-2);
+      font-size: 0.94rem;
+    }
+
+    .ms-empty--ok {
+      color: var(--ok-accent);
+      font-weight: 700;
+    }
+
+    .ms-empty--err {
+      color: var(--warn-accent);
+      background: var(--warn-soft);
+      border: 1px solid var(--warn-border);
+      border-radius: 12px;
+    }
+
+    .ms-copy-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ms-copy-tip {
+      font-size: 0.76rem;
+      font-weight: 700;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+
+    .ms-btn[data-copied] {
+      border-color: var(--ok-accent);
+      color: var(--ok-accent);
+    }
+
+    .ms-btn[data-copied] + .ms-copy-tip {
+      opacity: 1;
+      color: var(--ok-accent);
+    }
+
+    .ms-btn[data-failed] {
+      border-color: var(--warn-accent);
+      color: var(--warn-accent);
+    }
+
+    .ms-btn[data-failed] + .ms-copy-tip {
+      opacity: 1;
+      color: var(--warn-accent);
+    }
+
+    .ms-unrecorded {
+      margin-top: 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-subtle);
+    }
+
+    .ms-unrecorded summary {
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink-3);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .ms-unrecorded summary::-webkit-details-marker { display: none; }
+    .ms-unrecorded summary::after { content: "展開"; font-size: 0.76rem; }
+    .ms-unrecorded[open] summary::after { content: "收合"; }
+
+    .ms-unrecorded-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 10px 14px 14px;
+      margin: 0;
+      list-style: none;
+      border-top: 1px solid var(--border);
+    }
+
+    .ms-chip {
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--ink-3);
+    }
+
+    .ms-skeleton {
+      display: grid;
+      gap: 12px;
+      padding: 20px;
+    }
+
+    .ms-skel-bar {
+      block-size: 40px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, var(--border) 25%, var(--surface-subtle) 50%, var(--border) 75%);
+      background-size: 200% 100%;
+      animation: ms-shimmer 1.4s infinite linear;
+    }
+
+    @keyframes ms-shimmer {
+      from { background-position: 200% 0; }
+      to { background-position: -200% 0; }
     }
 
     /* Footer */
@@ -435,7 +975,8 @@
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .card, .card > img, .abc-btn, .theme-btn { transition: none; }
+      .card, .card > img, .abc-btn, .theme-btn, .ms-btn, .ms-copy-tip { transition: none; }
+      .ms-skel-bar { animation: none; }
     }
   </style>
 </head>
@@ -449,6 +990,7 @@
       <nav class="nav-group" aria-label="課程分類導覽">
         <a class="nav-link" href="#biology">生物</a>
         <a class="nav-link" href="#labs">實驗</a>
+        <a class="nav-link" href="#missing">缺交</a>
         <button class="theme-btn" id="themeToggle" type="button" aria-label="切換深淺色主題" title="切換深淺色主題">🌙</button>
       </nav>
     </div>
@@ -541,6 +1083,62 @@
         </a>
       </div>
     </section>
+
+    <!-- 區塊三：缺交查詢（匿名） -->
+    <section class="section section--missing" id="missing" aria-labelledby="heading-missing">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="section-icon" aria-hidden="true">📋</span>
+          <h2 id="heading-missing">缺交查詢</h2>
+        </div>
+        <div class="ms-head-actions">
+          <span class="section-count" id="msUpdated">讀取中…</span>
+          <button type="button" class="ms-btn" id="msRefresh">重新整理</button>
+        </div>
+      </div>
+
+      <div class="ms-shell">
+        <div id="msClassTabs" class="ms-tabs-bar" role="tablist" aria-label="選擇班級" hidden></div>
+
+        <div id="msLoading" class="ms-skeleton" aria-hidden="true">
+          <div class="ms-skel-bar" style="inline-size: 60%;"></div>
+          <div class="ms-skel-bar"></div>
+          <div class="ms-skel-bar"></div>
+        </div>
+
+        <div id="msError" class="ms-body" hidden>
+          <div class="ms-empty ms-empty--err" id="msErrorText"></div>
+        </div>
+
+        <div id="msContent" class="ms-body" hidden>
+          <div class="ms-toolbar">
+            <div class="ms-view-tabs" id="msViewTabs" role="tablist" aria-label="檢視方式">
+              <button type="button" role="tab" id="msTabStudent" class="ms-view-tab" aria-selected="true" tabindex="0">依學生（匿名）</button>
+              <button type="button" role="tab" id="msTabItem" class="ms-view-tab" aria-selected="false" tabindex="-1">依作業項目</button>
+            </div>
+            <div class="ms-toolbar-right">
+              <label for="msSearch" class="sr-only">搜尋匿名或作業名稱</label>
+              <input type="search" id="msSearch" class="ms-search" placeholder="搜尋匿名或作業…">
+            </div>
+          </div>
+
+          <p class="ms-summary-line" id="msSummary"></p>
+
+          <div id="msPanelStudent" role="tabpanel" aria-labelledby="msTabStudent">
+            <div class="ms-panel-inner" id="msStudentBox"></div>
+          </div>
+
+          <div id="msPanelItem" role="tabpanel" aria-labelledby="msTabItem" hidden="until-found">
+            <div class="ms-panel-inner" id="msItemBox"></div>
+          </div>
+
+          <details class="ms-unrecorded" id="msUnrecorded" hidden>
+            <summary id="msUnrecordedSummary"></summary>
+            <ul class="ms-unrecorded-list" id="msUnrecordedList"></ul>
+          </details>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -553,6 +1151,7 @@
     </div>
   </footer>
 
+  <!-- 深淺色主題切換 -->
   <script>
     (function () {
       const root = document.documentElement;
@@ -572,6 +1171,362 @@
         localStorage.setItem('bio-hub-theme', next);
         applyTheme(next);
       });
+    })();
+  </script>
+
+  <!-- 缺交查詢模組（從 GAS 讀取 JSON，自動同步深淺色主題） -->
+  <script>
+    (function () {
+      'use strict';
+
+      // ⬇️ 請換成你部署後的 GAS 網頁應用程式網址（結尾為 /exec，若有 ?page=missing 也可以直接貼上）
+      // ⚠️ GAS 部署權限需設為：執行身分「我」、誰可以存取「所有人」
+      const GAS_EXEC_URL = 'https://script.google.com/macros/s/AKfycbwuiDvR7xJZX42qARJEYHMVxvdLpczO7zlxE1cphQz58Ppl7wgK3sXV5hfSk_46gqRk/exec';
+
+      const state = {
+        data: null,
+        selected: null,
+        view: 'student',
+        query: '',
+        loading: false,
+      };
+
+      const el = {
+        updated: document.getElementById('msUpdated'),
+        refresh: document.getElementById('msRefresh'),
+        classTabs: document.getElementById('msClassTabs'),
+        loading: document.getElementById('msLoading'),
+        error: document.getElementById('msError'),
+        errorText: document.getElementById('msErrorText'),
+        content: document.getElementById('msContent'),
+        viewTabs: document.getElementById('msViewTabs'),
+        tabStudent: document.getElementById('msTabStudent'),
+        tabItem: document.getElementById('msTabItem'),
+        panelStudent: document.getElementById('msPanelStudent'),
+        panelItem: document.getElementById('msPanelItem'),
+        studentBox: document.getElementById('msStudentBox'),
+        itemBox: document.getElementById('msItemBox'),
+        search: document.getElementById('msSearch'),
+        summary: document.getElementById('msSummary'),
+        unrecorded: document.getElementById('msUnrecorded'),
+        unrecordedSummary: document.getElementById('msUnrecordedSummary'),
+        unrecordedList: document.getElementById('msUnrecordedList'),
+      };
+
+      function h(tag, attrs, ...children) {
+        const node = document.createElement(tag);
+        if (attrs) {
+          for (const [k, v] of Object.entries(attrs)) {
+            if (v === null || v === undefined || v === false) continue;
+            if (k === 'className') node.className = v;
+            else if (k === 'text') node.textContent = v;
+            else if (k.startsWith('on') && typeof v === 'function') node.addEventListener(k.slice(2).toLowerCase(), v);
+            else node.setAttribute(k, v === true ? '' : String(v));
+          }
+        }
+        for (const c of children.flat()) {
+          if (c === null || c === undefined || c === false) continue;
+          node.append(typeof c === 'string' ? document.createTextNode(c) : c);
+        }
+        return node;
+      }
+
+      const copyTimers = new WeakMap();
+      let lastCopyMsg = '';
+      async function copyText(button, text) {
+        if (!text) return;
+        let ok = false;
+        try {
+          await navigator.clipboard.writeText(text);
+          ok = true;
+        } catch {
+          ok = false;
+        }
+        const tip = button.nextElementSibling;
+        clearTimeout(copyTimers.get(button));
+        button.removeAttribute('data-copied');
+        button.removeAttribute('data-failed');
+        let msg = ok ? '已複製' : '複製失敗';
+        if (msg === lastCopyMsg) msg += '\u00A0';
+        lastCopyMsg = msg;
+        tip.textContent = '';
+        void button.offsetWidth;
+        button.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+        requestAnimationFrame(() => { tip.textContent = msg; });
+        copyTimers.set(button, setTimeout(() => {
+          button.removeAttribute('data-copied');
+          button.removeAttribute('data-failed');
+          tip.textContent = '';
+        }, 2000));
+      }
+
+      function makeCopyBtn(label, getText) {
+        return h(
+          'span',
+          { className: 'ms-copy-wrap' },
+          h('button', { type: 'button', className: 'ms-btn', text: label, onClick: function () { copyText(this, getText()); } }),
+          h('span', { className: 'ms-copy-tip', role: 'status' })
+        );
+      }
+
+      function buildApiUrl() {
+        const sep = GAS_EXEC_URL.includes('?') ? '&' : '?';
+        return GAS_EXEC_URL + sep + 'format=json';
+      }
+
+      function showError(msg) {
+        el.loading.hidden = true;
+        el.content.hidden = true;
+        el.classTabs.hidden = true;
+        el.error.hidden = false;
+        el.errorText.textContent = msg;
+        el.updated.textContent = '無法讀取';
+      }
+
+      async function loadData() {
+        if (state.loading) return;
+        if (!GAS_EXEC_URL || GAS_EXEC_URL.startsWith('請換成')) {
+          showError('尚未設定 GAS 網址：請在 index.html 中將 GAS_EXEC_URL 換成你的網頁應用程式 /exec 網址。');
+          return;
+        }
+
+        state.loading = true;
+        el.refresh.disabled = true;
+        el.refresh.textContent = '讀取中…';
+        el.error.hidden = true;
+        if (!state.data) el.loading.hidden = false;
+
+        try {
+          const res = await fetch(buildApiUrl(), { method: 'GET', redirect: 'follow' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          if (!data || !Array.isArray(data.classes)) throw new Error('資料格式不正確');
+
+          state.data = data;
+          const urlClass = new URLSearchParams(location.search).get('class');
+          if (!state.selected || !data.classes.some((c) => c.name === state.selected)) {
+            const byParam = urlClass && data.classes.find((c) => c.shortName === urlClass || c.name === urlClass);
+            const withData = data.classes.find((c) => c.recordedCount > 0);
+            state.selected = (byParam || withData || data.classes[0] || {}).name || null;
+          }
+
+          el.updated.textContent = '更新：' + data.updatedAt;
+          el.loading.hidden = true;
+          el.classTabs.hidden = false;
+          el.content.hidden = false;
+          renderTabs();
+          renderBody();
+        } catch (err) {
+          showError('目前無法讀取缺交資料（請確認 GAS 已更新部署新版本，且權限設為「所有人」）。');
+        } finally {
+          state.loading = false;
+          el.refresh.disabled = false;
+          el.refresh.textContent = '重新整理';
+        }
+      }
+
+      function getCls() {
+        return state.data ? state.data.classes.find((c) => c.name === state.selected) : null;
+      }
+
+      function renderTabs() {
+        el.classTabs.replaceChildren(
+          ...state.data.classes.map((cls) => {
+            const active = cls.name === state.selected;
+            let badgeText = '未登記';
+            let badgeCls = 'ms-badge';
+            if (cls.recordedCount > 0) {
+              badgeText = cls.uniqueMissingStudents > 0 ? String(cls.uniqueMissingStudents) : '齊全';
+              badgeCls = 'ms-badge ' + (cls.uniqueMissingStudents > 0 ? 'ms-badge--warn' : 'ms-badge--ok');
+            }
+            return h(
+              'button',
+              {
+                type: 'button',
+                role: 'tab',
+                className: 'ms-class-tab',
+                'aria-selected': active ? 'true' : 'false',
+                tabindex: active ? '0' : '-1',
+                'data-class': cls.name,
+                onClick: () => selectClass(cls.name),
+              },
+              (cls.shortName || cls.name) + ' 班',
+              h('span', { className: badgeCls, text: badgeText })
+            );
+          })
+        );
+      }
+
+      function selectClass(name) {
+        state.selected = name;
+        el.classTabs.querySelectorAll('[role="tab"]').forEach((t) => {
+          const active = t.dataset.class === name;
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          t.tabIndex = active ? 0 : -1;
+        });
+        const cur = el.classTabs.querySelector('[aria-selected="true"]');
+        if (cur) cur.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        renderBody();
+      }
+
+      function setView(view) {
+        state.view = view;
+        const isStu = view === 'student';
+        el.tabStudent.setAttribute('aria-selected', isStu ? 'true' : 'false');
+        el.tabStudent.tabIndex = isStu ? 0 : -1;
+        el.tabItem.setAttribute('aria-selected', isStu ? 'false' : 'true');
+        el.tabItem.tabIndex = isStu ? -1 : 0;
+        if (isStu) {
+          el.panelStudent.removeAttribute('hidden');
+          el.panelItem.hidden = 'until-found';
+        } else {
+          el.panelItem.removeAttribute('hidden');
+          el.panelStudent.hidden = 'until-found';
+        }
+      }
+
+      function has(text, q) {
+        return !q || String(text || '').toLowerCase().includes(q);
+      }
+
+      function renderBody() {
+        const cls = getCls();
+        if (!cls) return;
+        const q = state.query.trim().toLowerCase();
+
+        el.summary.replaceChildren(
+          cls.shortName + ' 班（共 ' + cls.totalStudents + ' 人）｜已登記 ',
+          h('strong', { text: cls.recordedCount + ' 項' }),
+          '｜待補交 ',
+          h('strong', { text: cls.uniqueMissingStudents + ' 人' }),
+          '（共 ' + cls.totalMissingEntries + ' 人次）'
+        );
+
+        // 依學生
+        if (cls.recordedItems.length === 0) {
+          el.studentBox.replaceChildren(h('div', { className: 'ms-empty', text: '本班目前沒有已登記的成績項目。' }));
+        } else if (cls.missingByStudent.length === 0) {
+          el.studentBox.replaceChildren(h('div', { className: 'ms-empty ms-empty--ok', text: '太棒了！本班所有已登記項目皆已繳齊。' }));
+        } else {
+          const list = q ? cls.missingByStudent.filter((s) => has(s.alias, q) || s.items.some((t) => has(t, q))) : cls.missingByStudent;
+          if (list.length === 0) {
+            el.studentBox.replaceChildren(h('div', { className: 'ms-empty', text: '找不到符合條件的資料。' }));
+          } else {
+            const topBar = h(
+              'div',
+              { style: 'display:flex;justify-content:flex-end;' },
+              makeCopyBtn('複製名單（' + list.length + '）', () => list.map((s) => s.alias + '，' + s.items.join('、')).join('\n'))
+            );
+            const table = h(
+              'table',
+              { className: 'ms-table' },
+              h('caption', { text: cls.shortName + ' 班缺交名單' }),
+              h('thead', null, h('tr', null, h('th', { scope: 'col', text: '匿名' }), h('th', { scope: 'col', text: '缺交項目' }))),
+              h(
+                'tbody',
+                null,
+                ...list.map((s) =>
+                  h(
+                    'tr',
+                    null,
+                    h(
+                      'th',
+                      { scope: 'row', className: 'ms-alias-cell' },
+                      h('span', { className: 'ms-alias-inner' }, h('span', { text: s.alias }), h('span', { className: 'ms-badge ms-badge--warn', text: '缺 ' + s.missingCount }))
+                    ),
+                    h('td', null, h('div', { className: 'ms-tags' }, ...s.items.map((t) => h('span', { className: 'ms-tag', text: t }))))
+                  )
+                )
+              )
+            );
+            el.studentBox.replaceChildren(topBar, h('div', { className: 'ms-table-wrap', tabindex: '0', role: 'region', 'aria-label': cls.shortName + ' 班缺交名單' }, table));
+          }
+        }
+
+        // 依作業項目
+        if (cls.recordedItems.length === 0) {
+          el.itemBox.replaceChildren(h('div', { className: 'ms-empty', text: '本班目前沒有已登記的成績項目。' }));
+        } else {
+          const cards = [];
+          cls.recordedItems.forEach((item) => {
+            const matchTitle = has(item.title, q);
+            const aliases = q && !matchTitle ? item.missingAliases.filter((a) => has(a, q)) : item.missingAliases;
+            if (q && !matchTitle && aliases.length === 0) return;
+
+            cards.push(
+              h(
+                'article',
+                { className: 'ms-item-card' },
+                h(
+                  'div',
+                  { className: 'ms-item-head' },
+                  h(
+                    'div',
+                    { style: 'flex:1 1 260px' },
+                    h('h3', { className: 'ms-item-title', text: item.title }),
+                    h(
+                      'div',
+                      { className: 'ms-item-stats' },
+                      h('span', { className: 'ms-badge ' + (item.missingCount > 0 ? 'ms-badge--warn' : 'ms-badge--ok'), text: item.missingCount > 0 ? '缺交 ' + item.missingCount + ' 人' : '全班齊全' }),
+                      h('span', { text: '已繳交 ' + item.submittedCount + ' / ' + item.expectedCount + ' 人（' + item.submissionRate.toFixed(1) + '%）' }),
+                      item.exemptCount > 0 ? h('span', { text: '免計分 ' + item.exemptCount + ' 人' }) : null
+                    ),
+                    h('div', { className: 'ms-progress', role: 'progressbar', 'aria-valuenow': item.submissionRate, 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-label': item.title + ' 繳交率' }, h('div', { className: 'ms-progress-fill', style: 'inline-size:' + item.submissionRate + '%' }))
+                  ),
+                  aliases.length > 0 ? makeCopyBtn('複製名單（' + aliases.length + '）', () => item.title + '：' + aliases.join('、')) : null
+                ),
+                item.missingCount === 0
+                  ? h('div', { className: 'ms-empty ms-empty--ok', text: '本項目已全部繳齊。' })
+                  : aliases.length === 0
+                    ? h('div', { className: 'ms-empty', text: '沒有符合搜尋條件的同學。' })
+                    : h('ul', { className: 'ms-alias-grid' }, ...aliases.map((a) => h('li', { className: 'ms-alias-pill', text: a })))
+              )
+            );
+          });
+          el.itemBox.replaceChildren(...(cards.length ? cards : [h('div', { className: 'ms-empty', text: '找不到符合條件的資料。' })]));
+        }
+
+        // 未列入項目
+        if (cls.unrecordedItems.length === 0) {
+          el.unrecorded.hidden = true;
+        } else {
+          el.unrecorded.hidden = false;
+          const exempt = cls.unrecordedItems.filter((i) => i.status === 'exempt').length;
+          const empty = cls.unrecordedItems.length - exempt;
+          const parts = [];
+          if (empty > 0) parts.push('尚未登記 ' + empty + ' 項');
+          if (exempt > 0) parts.push('免計分 ' + exempt + ' 項');
+          el.unrecordedSummary.textContent = '未列入統計的項目（' + parts.join('、') + '）';
+          el.unrecordedList.replaceChildren(
+            ...cls.unrecordedItems.map((i) => h('li', { className: 'ms-chip', text: i.status === 'exempt' ? i.title + ' · 免計分' : i.title }))
+          );
+        }
+      }
+
+      function wireKeys(container, onAct) {
+        container.addEventListener('keydown', (e) => {
+          const tabs = Array.from(container.querySelectorAll('[role="tab"]'));
+          const i = tabs.indexOf(document.activeElement);
+          if (i === -1) return;
+          let n = -1;
+          if (e.key === 'ArrowRight') n = (i + 1) % tabs.length;
+          else if (e.key === 'ArrowLeft') n = (i - 1 + tabs.length) % tabs.length;
+          else if (e.key === 'Home') n = 0;
+          else if (e.key === 'End') n = tabs.length - 1;
+          if (n !== -1) { e.preventDefault(); tabs[n].focus(); onAct(tabs[n]); }
+        });
+      }
+
+      wireKeys(el.classTabs, (t) => selectClass(t.dataset.class));
+      wireKeys(el.viewTabs, (t) => setView(t.id === 'msTabStudent' ? 'student' : 'item'));
+      el.tabStudent.addEventListener('click', () => setView('student'));
+      el.tabItem.addEventListener('click', () => setView('item'));
+      el.panelStudent.addEventListener('beforematch', () => setView('student'));
+      el.panelItem.addEventListener('beforematch', () => setView('item'));
+      el.search.addEventListener('input', (e) => { state.query = e.target.value; renderBody(); });
+      el.refresh.addEventListener('click', loadData);
+
+      loadData();
     })();
   </script>
 </body>
